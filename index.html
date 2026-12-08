@@ -83,9 +83,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .fb p{margin:6px 0}.fb .id{color:var(--mut);font-size:15px}
 .basis{color:var(--mut);font-size:13.5px;border-top:1px dashed var(--line);padding-top:6px;margin-top:8px!important}
 .qimg{display:block;width:150px;max-width:45%;height:auto;margin:0 auto 14px}
-.setbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0 10px}
-.settag{font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px}
-.setsw{color:inherit;font-weight:700}
+
 .nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 details.grid{margin-top:18px}
 details.grid summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
@@ -209,15 +207,20 @@ details.grid summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-/* 問題のセット。DEFAULT_SET を "original" にすると、オリジナル版がふだんの表示になる。
-   ?set=original / ?set=menkyodojo を付けると、そのときだけ切り替わる。SHOW_SWITCH を true にすると切り替えボタンが出る */
+/* 問題のモード。トップの切り替えボタンで選んだものを覚えておく。
+   ?set=original / ?set=menkyodojo を付けると、そのモードで開く。何も選んでいない人は DEFAULT_SET */
 const DEFAULT_SET = "menkyodojo";
-const SHOW_SWITCH = false;
+const SET_KEY = "gentsuki.set";
 const SETS = {
-  menkyodojo: { file: "tests.json", key: "gentsuki.v1", files: "files/", jp: "MenkyoDojo版", id: "Versi MenkyoDojo" },
-  original: { file: "tests-original.json", key: "gentsuki.o1", files: "files/o/", jp: "オリジナル版", id: "Versi orisinal" }
+  menkyodojo: { file: "tests.json", key: "gentsuki.v1", files: "files/", jp: "Dモード", sub: "免許道場", id: "Mode D (MenkyoDojo)" },
+  original: { file: "tests-original.json", key: "gentsuki.o1", files: "files/o/", jp: "オリジナルモード", sub: "オリジナル", id: "Mode orisinal" }
 };
-const SET = (q => SETS[q] ? q : DEFAULT_SET)(new URLSearchParams(location.search).get("set"));
+const SET = (() => {
+  const q = new URLSearchParams(location.search).get("set");
+  if (SETS[q]) { try { localStorage.setItem(SET_KEY, q); } catch (e) {} return q; }
+  let v = null; try { v = localStorage.getItem(SET_KEY); } catch (e) {}
+  return SETS[v] ? v : DEFAULT_SET;
+})();
 const SETC = SETS[SET];
 const KEY = SETC.key;
 const load = (k, d) => { try { const v = localStorage.getItem(KEY + "." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
@@ -252,10 +255,10 @@ function home() {
   const saved = load("run", null);
   app.innerHTML = `
   <div class="top"><div class="wrap">
-    <h1>原付 学科テスト 1〜5${SET === "original" ? "（オリジナル版）" : ""}</h1>
-    ${setBar()}
+    <h1>原付 学科テスト 1〜5${SET === "original" ? "（オリジナル）" : ""}</h1>
     <p>○×の問題が46問と、絵を見て答える問題が2問。50点のうち45点以上で合格です。${lidOn() ? `<small class="g">46 soal benar/salah dan 2 soal dengan gambar. Lulus jika mendapat 45 dari 50 poin.</small>` : ""}</p>
     <div class="opts">
+      ${setSeg()}
       <div class="opt">${G("インドネシア語", "Bahasa Indonesia")} <span class="seg" id="lid">${[[true,"出す","Tampil"],[false,"出さない","Tidak"]].map(([v,l,i])=>`<button data-v="${v}" aria-pressed="${lidOn()===v}">${G(l, i)}</button>`).join("")}</span></div>
       <div class="opt">${G("テストの問題の訳", "Terjemahan soal tes")} <span class="seg" id="lang">${[["id","Indonesia"],["en","English"],["none","なし"]].map(([v,l])=>`<button data-v="${v}" aria-pressed="${opt.lang===v}">${l}</button>`).join("")}</span></div>
       <div class="opt">${G("やり方", "Cara")} <span class="seg" id="mode">${[["practice","1問ずつ答えを見る","Lihat jawaban tiap soal"],["exam","本番と同じ 30分","Seperti ujian, 30 menit"]].map(([v,l,i])=>`<button data-v="${v}" aria-pressed="${opt.mode===v}">${G(l, i)}</button>`).join("")}</span></div>
@@ -283,6 +286,7 @@ function home() {
       <p>「ルールを読む」の文章・図・まんがも交通の教則をもとに自分で作ったものです。インドネシア語の訳は公式の訳ではありません。</p>
     </div>
   </div>`;
+  app.querySelectorAll("#setsw button").forEach(b => b.onclick = () => switchSet(b.dataset.v));
   app.querySelectorAll("#lang button").forEach(b => b.onclick = () => { opt.lang = b.dataset.v; save("opt", opt); home(); });
   app.querySelectorAll("#lid button").forEach(b => b.onclick = () => { opt.lid = b.dataset.v === "true"; save("opt", opt); home(); });
   app.querySelectorAll("#mode button").forEach(b => b.onclick = () => { opt.mode = b.dataset.v; save("opt", opt); home(); });
@@ -419,13 +423,8 @@ function result(filter) {
 let last = load("last", {}), ret = null;
 const LN = () => window.LEARN || null;
 const basis = o => o && o.b ? `<p class="basis">${GI("根拠", "Dasar hukum")}：${esc(o.b)}</p>` : "";
-const setBar = () => {
-  const other = SET === "original" ? "menkyodojo" : "original";
-  const href = other === DEFAULT_SET ? location.pathname : location.pathname + "?set=" + other;
-  const tag = SET !== DEFAULT_SET ? `<span class="settag">${G(`いまは「${SETS[SET].jp}」の問題です`, `Sekarang soal ${SETS[SET].id}`)}</span>` : "";
-  const link = SHOW_SWITCH || SET !== DEFAULT_SET ? `<a class="setsw" href="${href}">${G(`「${SETS[other].jp}」に切り替える`, `Ganti ke ${SETS[other].id}`)}</a>` : "";
-  return tag || link ? `<div class="setbar">${tag}${link}</div>` : "";
-};
+const setSeg = () => `<div class="opt">${G("問題のモード", "Mode soal")} <span class="seg" id="setsw">${Object.entries(SETS).map(([k, v]) => `<button data-v="${k}" aria-pressed="${SET === k}">${G(`${v.jp}${k === "menkyodojo" ? `（${v.sub}）` : ""}`, v.id)}</button>`).join("")}</span></div>`;
+const switchSet = k => { if (k === SET) return; try { localStorage.setItem(SET_KEY, k); } catch (e) {} location.href = location.pathname; };
 const unitOf = it => it.k === "q" ? (it.q.u || 1) : 12;
 const uT = u => { const L = LN(); const x = L && L.UNITS.find(v => v.n === u); return x ? x.t : { jp: "", en: "", id: "" }; };
 const uLink = (u, from) => LN() ? `<a class="ulink" href="#learn-${u}" data-ret="${from}">${GI(`ルールを読む：${esc(uT(u).jp)} →`, "Baca aturannya")}</a>` : "";

@@ -24,20 +24,17 @@ GitHub Pages でそのまま動く、ふつうの静的サイトです（ビル�
 | `img/o/` | オリジナル版の標識の絵と危険予測の図（自作SVG） |
 | `files/o/` | オリジナル版のダウンロード用 PPTX / PDF |
 
-## 問題のセットの切り替え
+## 問題のモードの切り替え
 
-問題は2つのセットがあります。ふだん出るのは MenkyoDojo版です。
+問題は2つのモードがあります。トップの「問題のモード」ボタンで切り替えられます。選んだモードはその端末に覚えられ、成績や続きのデータもモードごとに別々に保存されます。
 
-- MenkyoDojo版：`tests.json`（いままでどおり）
-- オリジナル版：`tests-original.json`。道路交通法・施行令・施行規則と交通の教則をもとに自分で作った問題です。答えの説明に根拠の条文を書いています。
+- Dモード（免許道場）：`tests.json`。はじめて開いた人はこちら
+- オリジナルモード：`tests-original.json`。道路交通法・施行令・施行規則と交通の教則をもとに自分で作った問題です。答えの説明に根拠の条文を書いています
 
-切り替えかた：
+ほかの切り替えかた：
 
-- そのときだけ見る：URLの最後に `?set=original` を付ける（例 `https://…/gentsuki/?set=original`）。もどすときは `?set=menkyodojo` か、何も付けない
-- ふだんの表示をオリジナル版にする：`index.html` の `const DEFAULT_SET = "menkyodojo";` を `"original"` に書きかえる
-- トップに切り替えのリンクを出す：`const SHOW_SWITCH = false;` を `true` にする
-
-成績や続きのデータは、セットごとに別々に保存されます。
+- URLの最後に `?set=original`（または `?set=menkyodojo`）を付けると、そのモードで開きます
+- はじめて開いた人に出すモードを変えるときは、`index.html` の `const DEFAULT_SET = "menkyodojo";` を `"original"` に書きかえます
 
 ## 手元で見るとき
 
