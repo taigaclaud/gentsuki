@@ -81,6 +81,11 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .fb h3{margin:0 0 6px;font-size:19px}
 .fb.ok h3{color:var(--ok)}.fb.ng h3{color:var(--ng)}
 .fb p{margin:6px 0}.fb .id{color:var(--mut);font-size:15px}
+.basis{color:var(--mut);font-size:13.5px;border-top:1px dashed var(--line);padding-top:6px;margin-top:8px!important}
+.qimg{display:block;width:150px;max-width:45%;height:auto;margin:0 auto 14px}
+.setbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0 10px}
+.settag{font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px}
+.setsw{color:inherit;font-weight:700}
 .nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 details.grid{margin-top:18px}
 details.grid summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
@@ -204,7 +209,17 @@ details.grid summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEY = "gentsuki.v1";
+/* 問題のセット。DEFAULT_SET を "original" にすると、オリジナル版がふだんの表示になる。
+   ?set=original / ?set=menkyodojo を付けると、そのときだけ切り替わる。SHOW_SWITCH を true にすると切り替えボタンが出る */
+const DEFAULT_SET = "menkyodojo";
+const SHOW_SWITCH = false;
+const SETS = {
+  menkyodojo: { file: "tests.json", key: "gentsuki.v1", files: "files/", jp: "MenkyoDojo版", id: "Versi MenkyoDojo" },
+  original: { file: "tests-original.json", key: "gentsuki.o1", files: "files/o/", jp: "オリジナル版", id: "Versi orisinal" }
+};
+const SET = (q => SETS[q] ? q : DEFAULT_SET)(new URLSearchParams(location.search).get("set"));
+const SETC = SETS[SET];
+const KEY = SETC.key;
 const load = (k, d) => { try { const v = localStorage.getItem(KEY + "." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
 const save = (k, v) => { try { localStorage.setItem(KEY + "." + k, JSON.stringify(v)); } catch (e) {} };
 const app = $("#app");
@@ -237,7 +252,8 @@ function home() {
   const saved = load("run", null);
   app.innerHTML = `
   <div class="top"><div class="wrap">
-    <h1>原付 学科テスト 1〜5</h1>
+    <h1>原付 学科テスト 1〜5${SET === "original" ? "（オリジナル版）" : ""}</h1>
+    ${setBar()}
     <p>○×の問題が46問と、絵を見て答える問題が2問。50点のうち45点以上で合格です。${lidOn() ? `<small class="g">46 soal benar/salah dan 2 soal dengan gambar. Lulus jika mendapat 45 dari 50 poin.</small>` : ""}</p>
     <div class="opts">
       <div class="opt">${G("インドネシア語", "Bahasa Indonesia")} <span class="seg" id="lid">${[[true,"出す","Tampil"],[false,"出さない","Tidak"]].map(([v,l,i])=>`<button data-v="${v}" aria-pressed="${lidOn()===v}">${G(l, i)}</button>`).join("")}</span></div>
@@ -257,13 +273,13 @@ function home() {
           <button class="btn grow" data-start="${t.n}">${cont ? G("はじめから", "Dari awal") : G("はじめる", "Mulai")}</button>
           ${cont ? `<button class="btn alt grow" data-cont="${t.n}">${G(`つづきから（${saved.idx + 1}問目）`, `Lanjutkan (soal ${saved.idx + 1})`)}</button>` : ""}
         </div>
-        <div class="dl">${["q","k"].flatMap(k => ["pptx","pdf"].map(x => `<a href="files/t${t.n}_${k}.${x}" download="原付テスト${t.n}_${NAMES[k]}.${x}">${k === "q" ? "問題" : "答えと説明"} <small>${x.toUpperCase()}</small></a>`)).join("")}</div>
+        <div class="dl">${["q","k"].flatMap(k => ["pptx","pdf"].map(x => `<a href="${SETC.files}t${t.n}_${k}.${x}" download="原付テスト${t.n}${SET === "original" ? "_オリジナル" : ""}_${NAMES[k]}.${x}">${k === "q" ? "問題" : "答えと説明"} <small>${x.toUpperCase()}</small></a>`)).join("")}</div>
       </article>`; }).join("")}
     </div>
     ${LN() ? `<h2 class="sec" id="learnsec">${G("ルールを読む", "Baca aturan")}</h2>${unitTiles()}` : ""}
     <div class="note">
       <p>「問題」のPPTX/PDFは日本語と英語、「答えと説明」のPPTX/PDFは日本語とインドネシア語です。</p>
-      <p>問題文とイラストは MenkyoDojo「原付 テスト1〜5」の表示どおり。英語とインドネシア語の訳、答えの説明は、交通の教則をもとに自分で作ったもので、個人の学習用です。</p>
+      ${SET === "original" ? `<p>このオリジナル版の問題・図・標識の絵は、道路交通法などの条文と交通の教則をもとに自分で作ったものです。答えの説明には根拠の条文を書いています。本物の試験問題ではありません。</p>` : `<p>問題文とイラストは MenkyoDojo「原付 テスト1〜5」の表示どおり。英語とインドネシア語の訳、答えの説明は、交通の教則をもとに自分で作ったもので、個人の学習用です。</p>`}
       <p>「ルールを読む」の文章・図・まんがも交通の教則をもとに自分で作ったものです。インドネシア語の訳は公式の訳ではありません。</p>
     </div>
   </div>`;
@@ -291,7 +307,7 @@ function test() {
   const show = !exam && answered(it, run.a);
   let body;
   if (it.k === "q") {
-    body = `<div class="card"><p class="jp">${esc(it.q.jp)}</p>${trOf(it.q) ? `<p class="tr">${esc(trOf(it.q))}</p>` : ""}</div>`;
+    body = `<div class="card">${it.q.img ? `<img class="qimg" src="${esc(it.q.img)}" alt="標識">` : ""}<p class="jp">${esc(it.q.jp)}</p>${trOf(it.q) ? `<p class="tr">${esc(trOf(it.q))}</p>` : ""}</div>`;
   } else {
     const s = it.s;
     body = `<div class="card scene"><img src="${esc(s.img)}" alt="危険予測の場面：${esc(s.jp)}"><p class="jp">${esc(s.jp)}</p>${trOf(s) ? `<p class="tr">${esc(trOf(s))}</p>` : ""}
@@ -303,13 +319,13 @@ function test() {
     const ok = isRight(it, t, run.a);
     const ex = it.k === "q" ? [it.q] : it.s.subs;
     fb = `<div class="fb ${ok ? "ok" : "ng"}"><h3>${ok ? GI("正解", "Benar") : GI("まちがい", "Salah")}${it.k === "q" ? ` ・ 答えは ${it.q.a ? "○ 正しい" : "× まちがい"}` : ` ・ ${GI("3つとも正解で2点", "3 benar = 2 poin")}`}</h3>
-      ${ex.map((x, j) => `<p>${it.k === "s" ? `(${j + 1}) ${x.a ? "○" : "×"} ` : ""}${esc(x.xj)}</p><p class="id">${esc(x.xi)}</p>`).join("")}${ok ? "" : uLink(unitOf(it), "test")}</div>`;
+      ${ex.map((x, j) => `<p>${it.k === "s" ? `(${j + 1}) ${x.a ? "○" : "×"} ` : ""}${esc(x.xj)}</p><p class="id">${esc(x.xi)}</p>`).join("")}${basis(it.k === "q" ? it.q : it.s)}${ok ? "" : uLink(unitOf(it), "test")}</div>`;
     if (last[t.n + "-" + it.n] !== (ok ? 1 : 0)) rec(t.n, it, ok);
   }
   const qv = it.k === "q" ? run.a.q[it.i] : null;
   const bigCls = x => qv === x ? (show ? (x === it.q.a ? "right" : "wrong") : "sel") : (show && it.k === "q" && x === it.q.a ? "right" : "");
   const done = list.filter(x => answered(x, run.a)).length;
-  const last = run.idx === list.length - 1;
+  const isLast = run.idx === list.length - 1;
   app.innerHTML = `
   <div class="bar"><div class="wrap"><button class="back" id="back">← もどる</button><span class="t">テスト${t.n}${run.only ? "（もう一度）" : ""}</span><span class="clock" id="clock">${done} / ${list.length}</span></div><div class="prog"><i style="width:${(run.idx + 1) / list.length * 100}%"></i></div></div>
   <div class="qwrap">
@@ -317,7 +333,7 @@ function test() {
     ${body}${fb}
     <div class="nav">
       <button class="btn alt" id="prev" ${run.idx === 0 ? "disabled" : ""}>${G("前へ", "Kembali")}</button>
-      ${last ? `<button class="btn grow" id="grade">${G("点数を見る", "Lihat nilai")}</button>` : `<button class="btn grow" id="next">${G("次へ", "Lanjut")}</button>`}
+      ${isLast ? `<button class="btn grow" id="grade">${G("点数を見る", "Lihat nilai")}</button>` : `<button class="btn grow" id="next">${G("次へ", "Lanjut")}</button>`}
     </div>
     <details class="grid"><summary>${GI(`問題の番号から選ぶ（${done} / ${list.length}）`, "Pilih nomor soal")}</summary><div class="cells">${list.map((x, k) => `<button data-go="${k}" class="${answered(x, run.a) ? "done" : ""} ${k === run.idx ? "cur" : ""}">${x.n}</button>`).join("")}</div></details>
   </div>
@@ -336,7 +352,7 @@ function test() {
   app.querySelectorAll(".big").forEach(b => b.onclick = () => {
     if (show) return;
     run.a.q[it.i] = +b.dataset.v; save("run", run);
-    if (exam && !last) go(run.idx + 1); else test();
+    if (exam && !isLast) go(run.idx + 1); else test();
   });
   app.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => {
     if (show) return;
@@ -387,8 +403,8 @@ function result(filter) {
     ${weak.length && LN() ? `<div class="weak"><h3>${GI("まちがいが多かったルール", "Aturan yang sering salah")}</h3>${weak.map(([u, c]) => `<a href="#learn-${u}" data-ret="result"><span class="wl">${esc(uT(+u).jp)}${idT(uT(+u)) ? `<small class="g">${esc(idT(uT(+u)))}</small>` : ""}</span> <span>まちがい ${c}問 →</span></a>`).join("")}</div>` : ""}
     ${shown.length ? shown.map(it => {
       const ok = isRight(it, t, run.a);
-      if (it.k === "q") return `<div class="item ${ok ? "" : "bad"}"><div class="h">問${it.n} ${ok ? "○ 正解" : "× まちがい"}<span class="m">あなたの答え ${mark(run.a.q[it.i])} ・ 正しい答え ${it.q.a ? "○" : "×"} ・ ${esc(it.q.c)}</span></div><p>${esc(it.q.jp)}</p><p>${esc(it.q.xj)}</p><p class="id">${esc(it.q.xi)}</p>${ok ? "" : uLink(unitOf(it), "result")}</div>`;
-      return `<div class="item ${ok ? "" : "bad"}"><div class="h">問${it.n} 危険予測 ${ok ? "○ 正解（2点）" : "× まちがい"}</div><p>${esc(it.s.jp)}</p>${it.s.subs.map((b, j) => `<p><b>(${j + 1})</b> ${esc(b.jp)}<br><span class="m">あなたの答え ${mark(run.a.s[it.i][j])} ・ 正しい答え ${b.a ? "○" : "×"}</span></p><p>${esc(b.xj)}</p><p class="id">${esc(b.xi)}</p>`).join("")}${ok ? "" : uLink(12, "result")}</div>`;
+      if (it.k === "q") return `<div class="item ${ok ? "" : "bad"}"><div class="h">問${it.n} ${ok ? "○ 正解" : "× まちがい"}<span class="m">あなたの答え ${mark(run.a.q[it.i])} ・ 正しい答え ${it.q.a ? "○" : "×"} ・ ${esc(it.q.c)}</span></div><p>${esc(it.q.jp)}</p><p>${esc(it.q.xj)}</p><p class="id">${esc(it.q.xi)}</p>${basis(it.q)}${ok ? "" : uLink(unitOf(it), "result")}</div>`;
+      return `<div class="item ${ok ? "" : "bad"}"><div class="h">問${it.n} 危険予測 ${ok ? "○ 正解（2点）" : "× まちがい"}</div><p>${esc(it.s.jp)}</p>${it.s.subs.map((b, j) => `<p><b>(${j + 1})</b> ${esc(b.jp)}<br><span class="m">あなたの答え ${mark(run.a.s[it.i][j])} ・ 正しい答え ${b.a ? "○" : "×"}</span></p><p>${esc(b.xj)}</p><p class="id">${esc(b.xi)}</p>`).join("")}${basis(it.s)}${ok ? "" : uLink(12, "result")}</div>`;
     }).join("") : `<p>${GI("ぜんぶ正解です。", "Semua benar.")}</p>`}
   </div>`;
   $("#back").onclick = home;
@@ -402,6 +418,14 @@ function result(filter) {
 /* ---------- 学習ページ ---------- */
 let last = load("last", {}), ret = null;
 const LN = () => window.LEARN || null;
+const basis = o => o && o.b ? `<p class="basis">${GI("根拠", "Dasar hukum")}：${esc(o.b)}</p>` : "";
+const setBar = () => {
+  const other = SET === "original" ? "menkyodojo" : "original";
+  const href = other === DEFAULT_SET ? location.pathname : location.pathname + "?set=" + other;
+  const tag = SET !== DEFAULT_SET ? `<span class="settag">${G(`いまは「${SETS[SET].jp}」の問題です`, `Sekarang soal ${SETS[SET].id}`)}</span>` : "";
+  const link = SHOW_SWITCH || SET !== DEFAULT_SET ? `<a class="setsw" href="${href}">${G(`「${SETS[other].jp}」に切り替える`, `Ganti ke ${SETS[other].id}`)}</a>` : "";
+  return tag || link ? `<div class="setbar">${tag}${link}</div>` : "";
+};
 const unitOf = it => it.k === "q" ? (it.q.u || 1) : 12;
 const uT = u => { const L = LN(); const x = L && L.UNITS.find(v => v.n === u); return x ? x.t : { jp: "", en: "", id: "" }; };
 const uLink = (u, from) => LN() ? `<a class="ulink" href="#learn-${u}" data-ret="${from}">${GI(`ルールを読む：${esc(uT(u).jp)} →`, "Baca aturannya")}</a>` : "";
@@ -478,9 +502,9 @@ const lqAns = {};
 function lqCard(x, k) {
   const key = x.t + "-" + x.n, v = lqAns[key];
   const st = c => v == null ? "" : (c === x.q.a ? "right" : (v === c ? "wrong" : ""));
-  return `<div class="lq"><p class="jp">${esc(x.q.jp)}</p>${idT(x.q) ? `<p class="tr">${esc(idT(x.q))}</p>` : ""}
+  return `<div class="lq">${x.q.img ? `<img class="qimg" src="${esc(x.q.img)}" alt="標識">` : ""}<p class="jp">${esc(x.q.jp)}</p>${idT(x.q) ? `<p class="tr">${esc(idT(x.q))}</p>` : ""}
     <div class="mini"><button class="o ${st(1)}" data-lq="${k}" data-v="1" aria-label="正しい">○</button><button class="x ${st(0)}" data-lq="${k}" data-v="0" aria-label="まちがい">×</button></div>
-    ${v == null ? "" : `<div class="fb ${v === x.q.a ? "ok" : "ng"}"><h3>${v === x.q.a ? GI("正解", "Benar") : GI("まちがい", "Salah")} ・ 答えは ${x.q.a ? "○" : "×"}</h3><p>${esc(x.q.xj)}</p><p class="id">${esc(x.q.xi)}</p></div>`}
+    ${v == null ? "" : `<div class="fb ${v === x.q.a ? "ok" : "ng"}"><h3>${v === x.q.a ? GI("正解", "Benar") : GI("まちがい", "Salah")} ・ 答えは ${x.q.a ? "○" : "×"}</h3><p>${esc(x.q.xj)}</p><p class="id">${esc(x.q.xi)}</p>${basis(x.q)}</div>`}
     <span class="src">テスト${x.t} 問${x.n}</span></div>`;
 }
 function bindLq(qs) {
@@ -513,7 +537,7 @@ function route() {
   else home();
 }
 
-fetch("tests.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+fetch(SETC.file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   DATA = d; CAT = d.cat; route();
   window.addEventListener("hashchange", route);
 }).catch(() => { app.innerHTML = `<div class="top"><div class="wrap"><h1>原付 学科テスト 1〜5</h1><p>問題を読み込めませんでした。ページを再読み込みしてください。</p></div></div>`; });
