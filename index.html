@@ -212,8 +212,8 @@ const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const DEFAULT_SET = "menkyodojo";
 const SET_KEY = "gentsuki.set";
 const SETS = {
-  menkyodojo: { file: "tests.json", key: "gentsuki.v1", files: "files/", jp: "Dモード", sub: "免許道場", id: "Mode D (MenkyoDojo)" },
-  original: { file: "tests-original.json", key: "gentsuki.o1", files: "files/o/", jp: "オリジナルモード", sub: "オリジナル", id: "Mode orisinal" }
+  menkyodojo: { file: "tests.json", key: "gentsuki.v1", files: "files/", jp: "Dモード", sub: "免許道場", id: "Mode D" },
+  original: { file: "tests-original.json", key: "gentsuki.o1", files: "files/o/", jp: "オリジナル", sub: "自作の問題", id: "Mode orisinal" }
 };
 const SET = (() => {
   const q = new URLSearchParams(location.search).get("set");
@@ -255,7 +255,7 @@ function home() {
   const saved = load("run", null);
   app.innerHTML = `
   <div class="top"><div class="wrap">
-    <h1>原付 学科テスト 1〜5${SET === "original" ? "（オリジナル）" : ""}</h1>
+    <h1>原付 学科テスト 1〜5</h1>
     <p>○×の問題が46問と、絵を見て答える問題が2問。50点のうち45点以上で合格です。${lidOn() ? `<small class="g">46 soal benar/salah dan 2 soal dengan gambar. Lulus jika mendapat 45 dari 50 poin.</small>` : ""}</p>
     <div class="opts">
       ${setSeg()}
@@ -423,7 +423,7 @@ function result(filter) {
 let last = load("last", {}), ret = null;
 const LN = () => window.LEARN || null;
 const basis = o => o && o.b ? `<p class="basis">${GI("根拠", "Dasar hukum")}：${esc(o.b)}</p>` : "";
-const setSeg = () => `<div class="opt">${G("問題のモード", "Mode soal")} <span class="seg" id="setsw">${Object.entries(SETS).map(([k, v]) => `<button data-v="${k}" aria-pressed="${SET === k}">${G(`${v.jp}${k === "menkyodojo" ? `（${v.sub}）` : ""}`, v.id)}</button>`).join("")}</span></div>`;
+const setSeg = () => `<div class="opt">${G("問題のモード", "Mode soal")} <span class="seg" id="setsw">${Object.entries(SETS).map(([k, v]) => `<button data-v="${k}" aria-pressed="${SET === k}">${v.jp}<small class="g">${v.sub}${lidOn() ? " · " + v.id : ""}</small></button>`).join("")}</span></div>`;
 const switchSet = k => { if (k === SET) return; try { localStorage.setItem(SET_KEY, k); } catch (e) {} location.href = location.pathname; };
 const unitOf = it => it.k === "q" ? (it.q.u || 1) : 12;
 const uT = u => { const L = LN(); const x = L && L.UNITS.find(v => v.n === u); return x ? x.t : { jp: "", en: "", id: "" }; };
