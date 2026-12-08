@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原付 学科テスト練習</title>
+<meta name="description" content="原付（原動機付自転車）学科試験の練習サイト。「ルールを読む」の12テーマ（動く道路の絵、まんが風の会話、おぼえる数字）で先に学べ、練習でまちがえるとそのルールの説明に飛べる。画面と教材にはやさしい日本語とインドネシア語がつき、テストの問題だけ英語も選べる。5回分のテストを○×で解き、1問ごとの答え合わせか、30分の本番形式で採点できる。問題には英訳かインドネシア語訳、解説には日本語とインドネシア語がつく。道路標識の青と白を使ったスマホ向けの問題集で、各テストの問題・解説のパワポとPDFも保存できる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and clear for learners on a phone
+   IDEA a road-sign plate and a written-test answer sheet: blue sign field, white lettering, ○ and × stamps
+   PICTURE five big sign plates (one per test) with score dials; in a test, the question card is the picture
+   COLOUR sign blue ground band, white cards, ○ green, × red, signal yellow accent
+   TYPE Zen Kaku Gothic New 900 for numbers and titles, 500/700 for text
+   LAYOUT home: blue band with title + plates grid; test: sticky bar, card, big ○× buttons at the thumb */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1626);--card:light-dark(#ffffff,#16223a);--ink:light-dark(#14213a,#e8eef8);--mut:light-dark(#53627c,#9fb0cb);--line:light-dark(#d5ddea,#2a3a58);--blue:#1453b0;--blue2:light-dark(#0f3f88,#0b2c63);--ok:#24935a;--ng:#d23c3c;--yel:#f2b134;--okbg:light-dark(#e3f4ea,#14352a);--ngbg:light-dark(#fbe6e6,#3d1b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{background:var(--blue);color:#fff;padding:28px 0 92px}
+.top h1{font-size:clamp(30px,6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:900;text-wrap:balance}
+.top p{margin:0;color:#dbe7fb;max-width:60ch}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px}
+.opt{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:15px}
+.seg{display:inline-flex;background:rgba(255,255,255,.14);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:8px 12px;border-radius:8px;min-height:40px;font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:-68px;padding-bottom:28px}
+.plate{background:var(--card);border-radius:18px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.plate .head{display:flex;align-items:center;gap:14px;padding:16px}
+.sign{flex:none;width:72px;height:72px;border-radius:12px;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 2px var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:40px;line-height:1}
+.plate h2{margin:0;font-size:21px;line-height:1.2}
+.plate .sub{color:var(--mut);font-size:14px}
+.meter{height:10px;background:var(--line);border-radius:5px;margin:2px 16px 0;position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:5px}
+.meter b{position:absolute;top:0;bottom:0;left:90%;width:2px;background:var(--ink)}
+.plate .row{display:flex;gap:8px;padding:14px 16px 8px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;min-height:48px;padding:10px 18px;font-weight:700;background:var(--blue);color:#fff;font-size:16px}
+.btn.alt{background:none;border:2px solid var(--blue);color:light-dark(var(--blue),#9cc0ff)}
+.btn.grow{flex:1}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 16px 16px;margin-top:auto}
+.dl a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;background:light-dark(#eef3fb,#1d2c49);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;text-align:center;padding:6px}
+.dl a small{color:var(--mut);font-weight:500}
+.note{color:var(--mut);font-size:13px;padding:0 0 32px}
+.note p{margin:4px 0}
+/* test view */
+.bar{position:sticky;top:0;z-index:5;background:var(--blue2);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.bar .back{border:0;background:none;color:#fff;font-weight:700;min-height:44px;padding:0 6px}
+.bar .t{font-weight:900;flex:1}
+.bar .clock{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog{height:5px;background:rgba(255,255,255,.2)}.prog i{display:block;height:100%;background:var(--yel);transition:width .2s}
+.qwrap{max-width:760px;margin:0 auto;padding:18px max(16px,4vw) 150px}
+.meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.num{font-weight:900;font-size:22px}
+.chip{background:light-dark(#e3eaf6,#22355a);color:var(--ink);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.jp{font-size:clamp(19px,4.6vw,23px);font-weight:700;line-height:1.6;margin:0}
+.tr{color:var(--mut);margin:12px 0 0;font-size:15.5px;line-height:1.55;border-top:1px dashed var(--line);padding-top:10px}
+.scene img{width:100%;border-radius:12px;display:block;margin-bottom:14px}
+.sub{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center}
+.sub .jp{font-size:17px}
+.sub .tr{grid-column:1/-1;margin:0;border:0;padding:0;font-size:14.5px}
+.mini{display:flex;gap:6px}
+.mini button{width:52px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:24px;font-weight:900}
+.answer{position:fixed;left:0;right:0;bottom:0;z-index:4;background:linear-gradient(transparent,var(--bg) 22%);padding:22px max(16px,4vw) max(14px,env(safe-area-inset-bottom))}
+.answer .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{min-height:72px;border-radius:16px;border:3px solid var(--line);background:var(--card);font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px}
+.big span{font-size:38px;line-height:1}
+.big.o span,.mini .o{color:var(--ok)}.big.x span,.mini .x{color:var(--ng)}
+.sel{border-color:var(--blue)!important;background:light-dark(#e6eefc,#1c3360)!important}
+.right{border-color:var(--ok)!important;background:var(--okbg)!important}
+.wrong{border-color:var(--ng)!important;background:var(--ngbg)!important}
+.fb{margin-top:14px;border-radius:16px;padding:16px 18px;border:2px solid var(--line);background:var(--card)}
+.fb.ok{border-color:var(--ok)}.fb.ng{border-color:var(--ng)}
+.fb h3{margin:0 0 6px;font-size:19px}
+.fb.ok h3{color:var(--ok)}.fb.ng h3{color:var(--ng)}
+.fb p{margin:6px 0}.fb .id{color:var(--mut);font-size:15px}
+.nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+details.grid{margin-top:18px}
+details.grid summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.cells button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;font-variant-numeric:tabular-nums}
+.cells .done{background:light-dark(#dbe6f8,#24406f)}.cells .cur{outline:3px solid var(--yel)}
+/* result */
+.res{background:var(--blue);color:#fff;padding:26px 0 30px}
+.score{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.score .big2{font-size:clamp(64px,16vw,104px);font-weight:900;line-height:.9;font-variant-numeric:tabular-nums}
+.score .of{font-size:22px;font-weight:700;opacity:.85}
+.stamp{border:4px solid #fff;border-radius:50%;width:96px;height:96px;display:grid;place-items:center;font-weight:900;font-size:26px;transform:rotate(-8deg)}
+.stamp.pass{background:var(--ok)}.stamp.fail{background:var(--ng)}
+.res p{margin:12px 0 0;color:#dbe7fb}
+.list{padding:18px 0 40px}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.item.bad{border-left-color:var(--ng)}
+.item .h{display:flex;gap:10px;align-items:center;font-weight:700;flex-wrap:wrap}
+.item .h .m{font-size:13px;color:var(--mut);font-weight:500}
+.item p{margin:6px 0}.item .id{color:var(--mut);font-size:14.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.hide{display:none!important}
+.g{display:block;font-size:.72em;font-weight:500;opacity:.82;line-height:1.25}.gi{font-size:.8em;font-weight:500;opacity:.8}
+.btn .g,.big .g,.seg .g{font-size:12px}.big{flex-direction:row}.big .lbl{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+/* learn view */
+.lnk{color:light-dark(var(--blue),#9cc0ff);font-weight:700;text-decoration:none}
+.lnk:hover{text-decoration:underline}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--yel);color:#14213a;border-radius:12px;min-height:48px;padding:10px 18px;font-weight:900;text-decoration:none}
+.sec{margin:6px 0 14px;font-size:22px;font-weight:900}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:10px;padding-bottom:28px}
+.utile{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);text-decoration:none;min-height:72px}
+.utile b{display:block;font-size:16px;line-height:1.3}
+.utile small{color:var(--mut);font-size:13px}
+.uic{flex:none;width:48px;height:48px;border-radius:10px;color:#fff;display:grid;place-items:center;font-weight:900;font-size:24px;border:2px solid #fff;box-shadow:0 0 0 2px var(--c,#1453b0);background:var(--c,#1453b0)}
+.uband{background:var(--c,#1453b0);color:#fff;padding:22px 0 24px}
+.uband .hd{display:flex;align-items:center;gap:14px}
+.uband .uic{width:64px;height:64px;font-size:34px;box-shadow:0 0 0 2px #fff}
+.uband h1{margin:0;font-size:clamp(24px,5.4vw,34px);line-height:1.15;font-weight:900}
+.uband .tr1{color:rgba(255,255,255,.82);font-size:15px;margin:2px 0 0}
+.uband .lead{margin:14px 0 0;max-width:62ch}
+.uband .lead small{display:block;color:rgba(255,255,255,.8);font-size:14.5px;margin-top:4px}
+.uband .opts{margin-top:14px}
+.lwrap{max-width:820px;margin:0 auto;padding:18px max(16px,4vw) 48px}
+.lwrap h2{font-size:20px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+.lwrap h2::before{content:"";width:8px;height:22px;border-radius:3px;background:var(--c,#1453b0)}
+.fig{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;overflow:hidden}
+.fig figcaption{font-weight:700;margin-bottom:10px}
+.fig figcaption small{display:block;color:var(--mut);font-weight:500;font-size:14px}
+.fig svg{display:block;width:100%;height:auto;border-radius:10px}
+.fig .side{background:#eef3fb}
+.fbtns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fbtns button{border:2px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:6px 12px;font-weight:700;font-size:14.5px}
+.fbtns button[aria-pressed=true]{border-color:var(--c,#1453b0);background:var(--c,#1453b0);color:#fff}
+.replay{margin-top:10px;border:0;background:light-dark(#eef3fb,#1d2c49);border-radius:10px;min-height:40px;padding:6px 14px;font-weight:700}
+.ftext,.fnote{margin:10px 0 0;font-weight:700}
+.tr2{display:block;color:var(--mut);font-weight:500;font-size:14.5px}
+.fl{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:12px;fill:#14213a}
+.fl.w{fill:#fff}.fl.red{fill:#d23c3c}.fl.xl{font-size:20px;font-weight:900}
+.ind{opacity:0}.ind.blink,.siren.blink{animation:blk .6s steps(1) infinite}
+@keyframes blk{0%{opacity:1}50%{opacity:.1}}
+.lg,.ly,.lr,.sg{fill:#3a4252}
+.lg.on,.sg.nsg.on,.sg.ewg.on{fill:#35d07f}.ly.on,.sg.nsy.on,.sg.ewy.on{fill:#ffc531}.lr.on,.sg.nsr.on,.sg.ewr.on{fill:#ff4d4d}
+.flash{animation:blk 1s steps(1) infinite}
+.al1,.al2{fill:#5a2a2a}.al1.ring{fill:#ff4d4d;animation:blk .5s steps(1) infinite}.al2.ring{fill:#ff4d4d;animation:blk .5s steps(1) infinite .25s}
+.hot{cursor:pointer;outline:none}.hot .halo{fill:rgba(242,177,52,.35)}.hot .dot{fill:#f2b134;stroke:#14213a;stroke-width:1.5}.hot.on .dot{fill:#d23c3c}.hot.on .dn{fill:#fff}.hot:focus-visible .halo{stroke:#14213a;stroke-width:2}
+.dn{font:900 11px "Zen Kaku Gothic New",sans-serif;fill:#14213a}
+.dim{transition:opacity .25s}.dimoff{opacity:.1}
+.plaques{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.plq{text-align:center;font-size:14px;line-height:1.35}.plq svg{width:72px;height:72px;margin:0 auto 4px;border-radius:0}
+.plq small,.hand small{display:block;color:var(--mut);font-size:12.5px}
+.hands{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px;line-height:1.35}
+.hand svg{width:100%;max-width:110px;margin:0 auto 4px;background:#eef3fb}
+.hand small.alt{margin-top:4px}
+.rng{display:block;font-weight:700;margin-bottom:10px}.rng b{font-size:24px;font-weight:900}.rng input{width:100%;accent-color:var(--c,#1453b0);min-height:36px}
+.bbar{display:flex;height:22px;border-radius:6px;background:var(--line);overflow:hidden}
+.bbar i{display:block;height:100%}.bbar .k,.legend .k{background:#f2b134}.bbar .b,.legend .b{background:#d23c3c}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:6px 0 10px}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.steps{margin:10px 0 0;padding-left:1.4em}.steps li{margin:4px 0;color:var(--mut)}.steps li.cur{color:var(--ink);font-weight:700}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pts li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 40px;position:relative}
+.pts li::before{content:"✓";position:absolute;left:14px;top:11px;color:var(--ok);font-weight:900}
+.trap{background:light-dark(#fff6e0,#3a2e12);border:2px solid var(--yel);border-radius:14px;padding:12px 14px}
+.trap p{margin:6px 0}
+.manga{display:grid;gap:10px}
+.panel{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:3px solid var(--ink);border-radius:6px;padding:10px;box-shadow:4px 4px 0 var(--ink)}
+.panel.r{flex-direction:row-reverse}
+.who{flex:none;width:72px;text-align:center;font-size:12px;font-weight:700}
+.who svg,.who img{width:72px;height:72px;display:block}
+.bub{position:relative;flex:1;background:light-dark(#fff,#1d2c49);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;font-weight:700;line-height:1.5}
+.bub small{display:block;color:var(--mut);font-weight:500;font-size:14px;margin-top:4px}
+.bub::before{content:"";position:absolute;top:18px;left:-9px;border:8px solid transparent;border-right-color:var(--ink);border-left:0}
+.panel.r .bub::before{left:auto;right:-9px;border-right:0;border-left:8px solid var(--ink)}
+@media(min-width:620px){.manga{grid-template-columns:1fr 1fr}}
+.lq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.lq .jp{font-size:17px}.lq .tr{font-size:14.5px}
+.lq .mini{margin-top:10px}.lq .fb{margin-top:10px;padding:10px 14px}.lq .fb h3{font-size:16px}
+.lq .src{font-size:12.5px;color:var(--mut)}
+.unav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.unav a{display:flex;flex-direction:column;justify-content:center;min-height:64px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:700}
+.unav a small{color:var(--mut);font-weight:500;font-size:13px}.unav a.nx{text-align:right}
+.ulink{display:inline-block;margin-top:8px;color:light-dark(var(--blue),#9cc0ff);font-weight:700;text-decoration:none;min-height:32px}
+.weak{background:var(--card);border:2px solid var(--ng);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.weak h3{margin:0 0 6px;font-size:17px}.weak a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.weak a span{color:var(--ng);white-space:nowrap}
+.nums{display:grid;gap:14px}
+.ngrp{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ngrp h2{margin:0;padding:10px 14px;background:var(--blue);color:#fff;font-size:17px}
+.ngrp h2::before{display:none}
+.nrow{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.nrow b{font-size:22px;font-weight:900;color:light-dark(var(--blue),#9cc0ff);font-variant-numeric:tabular-nums}
+.nrow small{display:block;color:var(--mut);font-size:13.5px}
+@media(prefers-reduced-motion:reduce){.ind.blink,.siren.blink,.flash,.al1.ring,.al2.ring{animation:none;opacity:1}.dim{transition:none}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+@media(min-width:900px){.answer{position:static;background:none;padding:18px 0 0}.qwrap{padding-bottom:48px}}
+</style>
+</head>
+<body>
+<script src="learn.js"></script>
+<main id="app"><div class="top"><div class="wrap"><h1>原付 学科テスト 1〜5</h1><p>問題を読み込んでいます…</p></div></div></main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "gentsuki.v1";
+const load = (k, d) => { try { const v = localStorage.getItem(KEY + "." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(KEY + "." + k, JSON.stringify(v)); } catch (e) {} };
+const app = $("#app");
+let DATA = null, CAT = {};
+let opt = load("opt", { lang: "id", mode: "practice", lid: true });
+let best = load("best", {});
+let run = null, timer = 0;
+const NAMES = { q: "問題_日英", k: "答えと説明_日インドネシア" };
+
+const items = t => [...t.q.map((q, i) => ({ k: "q", i, n: i + 1, q })), ...t.s.map((s, i) => ({ k: "s", i, n: s.n, s }))];
+const trOf = o => opt.lang === "none" ? "" : (opt.lang === "id" ? o.id : o.en);
+/* テストの問題文だけ英語も選べる。画面の言葉と教材の訳はインドネシア語だけ */
+const lidOn = () => opt.lid !== false;
+const idT = o => lidOn() ? (o && o.id) || "" : "";
+const G = (jp, id) => lidOn() ? `${jp}<small class="g">${id}</small>` : jp;
+const GI = (jp, id) => lidOn() ? `${jp} <span class="gi">${id}</span>` : jp;
+function score(t, a) {
+  let p = 0;
+  t.q.forEach((q, i) => { if (a.q[i] === q.a) p++; });
+  t.s.forEach((s, i) => { if (s.subs.every((b, j) => a.s[i][j] === b.a)) p += 2; });
+  return p;
+}
+const answered = (it, a) => it.k === "q" ? a.q[it.i] != null : a.s[it.i].every(v => v != null);
+const isRight = (it, t, a) => it.k === "q" ? a.q[it.i] === t.q[it.i].a : t.s[it.i].subs.every((b, j) => a.s[it.i][j] === b.a);
+
+function home() {
+  clearInterval(timer);
+  ret = null;
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  const saved = load("run", null);
+  app.innerHTML = `
+  <div class="top"><div class="wrap">
+    <h1>原付 学科テスト 1〜5</h1>
+    <p>○×の問題が46問と、絵を見て答える問題が2問。50点のうち45点以上で合格です。${lidOn() ? `<small class="g">46 soal benar/salah dan 2 soal dengan gambar. Lulus jika mendapat 45 dari 50 poin.</small>` : ""}</p>
+    <div class="opts">
+      <div class="opt">${G("インドネシア語", "Bahasa Indonesia")} <span class="seg" id="lid">${[[true,"出す","Tampil"],[false,"出さない","Tidak"]].map(([v,l,i])=>`<button data-v="${v}" aria-pressed="${lidOn()===v}">${G(l, i)}</button>`).join("")}</span></div>
+      <div class="opt">${G("テストの問題の訳", "Terjemahan soal tes")} <span class="seg" id="lang">${[["id","Indonesia"],["en","English"],["none","なし"]].map(([v,l])=>`<button data-v="${v}" aria-pressed="${opt.lang===v}">${l}</button>`).join("")}</span></div>
+      <div class="opt">${G("やり方", "Cara")} <span class="seg" id="mode">${[["practice","1問ずつ答えを見る","Lihat jawaban tiap soal"],["exam","本番と同じ 30分","Seperti ujian, 30 menit"]].map(([v,l,i])=>`<button data-v="${v}" aria-pressed="${opt.mode===v}">${G(l, i)}</button>`).join("")}</span></div>
+    </div>
+    ${LN() ? `<a class="cta" href="#learn">${G("はじめての人は、まずルールを読む →", "Baru mulai? Baca aturannya dulu")}</a>` : ""}
+  </div></div>
+  <div class="wrap">
+    <div class="plates">${DATA.tests.map(t => {
+      const b = best[t.n], cont = saved && saved.t === t.n && !saved.done;
+      return `<article class="plate">
+        <div class="head"><div class="sign">${t.n}</div><div><h2>テスト${t.n}</h2>
+          <div class="sub">${b ? GI(`いちばん良い点 ${b.p}点 ・ ${b.p >= 45 ? "合格" : "合格まであと" + (45 - b.p) + "点"}`, `Nilai terbaik ${b.p}${b.p >= 45 ? " · Lulus" : ""}`) : GI("まだやっていません", "Belum dicoba")}</div></div></div>
+        <div class="meter" title="いちばん良い点"><i style="width:${b ? b.p * 2 : 0}%"></i><b></b></div>
+        <div class="row">
+          <button class="btn grow" data-start="${t.n}">${cont ? G("はじめから", "Dari awal") : G("はじめる", "Mulai")}</button>
+          ${cont ? `<button class="btn alt grow" data-cont="${t.n}">${G(`つづきから（${saved.idx + 1}問目）`, `Lanjutkan (soal ${saved.idx + 1})`)}</button>` : ""}
+        </div>
+        <div class="dl">${["q","k"].flatMap(k => ["pptx","pdf"].map(x => `<a href="files/t${t.n}_${k}.${x}" download="原付テスト${t.n}_${NAMES[k]}.${x}">${k === "q" ? "問題" : "答えと説明"} <small>${x.toUpperCase()}</small></a>`)).join("")}</div>
+      </article>`; }).join("")}
+    </div>
+    ${LN() ? `<h2 class="sec" id="learnsec">${G("ルールを読む", "Baca aturan")}</h2>${unitTiles()}` : ""}
+    <div class="note">
+      <p>「問題」のPPTX/PDFは日本語と英語、「答えと説明」のPPTX/PDFは日本語とインドネシア語です。</p>
+      <p>問題文とイラストは MenkyoDojo「原付 テスト1〜5」の表示どおり。英語とインドネシア語の訳、答えの説明は、交通の教則をもとに自分で作ったもので、個人の学習用です。</p>
+      <p>「ルールを読む」の文章・図・まんがも交通の教則をもとに自分で作ったものです。インドネシア語の訳は公式の訳ではありません。</p>
+    </div>
+  </div>`;
+  app.querySelectorAll("#lang button").forEach(b => b.onclick = () => { opt.lang = b.dataset.v; save("opt", opt); home(); });
+  app.querySelectorAll("#lid button").forEach(b => b.onclick = () => { opt.lid = b.dataset.v === "true"; save("opt", opt); home(); });
+  app.querySelectorAll("#mode button").forEach(b => b.onclick = () => { opt.mode = b.dataset.v; save("opt", opt); home(); });
+  app.querySelectorAll("[data-start]").forEach(b => b.onclick = () => start(+b.dataset.start));
+  app.querySelectorAll("[data-cont]").forEach(b => b.onclick = () => { run = load("run", null); if (run) { run.mode = run.mode || opt.mode; test(); } });
+}
+
+function start(n, only) {
+  const t = DATA.tests.find(x => x.n === n);
+  run = { t: n, mode: opt.mode, idx: 0, a: { q: t.q.map(() => null), s: t.s.map(() => [null, null, null]) }, startAt: Date.now(), only: only || null, done: false };
+  save("run", run);
+  test();
+}
+
+function test() {
+  const t = DATA.tests.find(x => x.n === run.t);
+  const all = items(t);
+  const list = run.only ? all.filter(it => run.only.includes(it.n)) : all;
+  if (run.idx >= list.length) run.idx = list.length - 1;
+  const it = list[run.idx];
+  const exam = run.mode === "exam";
+  const show = !exam && answered(it, run.a);
+  let body;
+  if (it.k === "q") {
+    body = `<div class="card"><p class="jp">${esc(it.q.jp)}</p>${trOf(it.q) ? `<p class="tr">${esc(trOf(it.q))}</p>` : ""}</div>`;
+  } else {
+    const s = it.s;
+    body = `<div class="card scene"><img src="${esc(s.img)}" alt="危険予測の場面：${esc(s.jp)}"><p class="jp">${esc(s.jp)}</p>${trOf(s) ? `<p class="tr">${esc(trOf(s))}</p>` : ""}
+      ${s.subs.map((b, j) => { const v = run.a.s[it.i][j]; const cls = x => v === x ? (show ? (x === b.a ? "right" : "wrong") : "sel") : (show && x === b.a ? "right" : "");
+        return `<div class="sub"><p class="jp">(${j + 1}) ${esc(b.jp)}</p><div class="mini"><button class="o ${cls(1)}" data-sub="${j}" data-v="1" aria-label="(${j + 1}) 正しい">○</button><button class="x ${cls(0)}" data-sub="${j}" data-v="0" aria-label="(${j + 1}) まちがい">×</button></div>${trOf(b) ? `<p class="tr">${esc(trOf(b))}</p>` : ""}</div>`; }).join("")}</div>`;
+  }
+  let fb = "";
+  if (show) {
+    const ok = isRight(it, t, run.a);
+    const ex = it.k === "q" ? [it.q] : it.s.subs;
+    fb = `<div class="fb ${ok ? "ok" : "ng"}"><h3>${ok ? GI("正解", "Benar") : GI("まちがい", "Salah")}${it.k === "q" ? ` ・ 答えは ${it.q.a ? "○ 正しい" : "× まちがい"}` : ` ・ ${GI("3つとも正解で2点", "3 benar = 2 poin")}`}</h3>
+      ${ex.map((x, j) => `<p>${it.k === "s" ? `(${j + 1}) ${x.a ? "○" : "×"} ` : ""}${esc(x.xj)}</p><p class="id">${esc(x.xi)}</p>`).join("")}${ok ? "" : uLink(unitOf(it), "test")}</div>`;
+    if (last[t.n + "-" + it.n] !== (ok ? 1 : 0)) rec(t.n, it, ok);
+  }
+  const qv = it.k === "q" ? run.a.q[it.i] : null;
+  const bigCls = x => qv === x ? (show ? (x === it.q.a ? "right" : "wrong") : "sel") : (show && it.k === "q" && x === it.q.a ? "right" : "");
+  const done = list.filter(x => answered(x, run.a)).length;
+  const last = run.idx === list.length - 1;
+  app.innerHTML = `
+  <div class="bar"><div class="wrap"><button class="back" id="back">← もどる</button><span class="t">テスト${t.n}${run.only ? "（もう一度）" : ""}</span><span class="clock" id="clock">${done} / ${list.length}</span></div><div class="prog"><i style="width:${(run.idx + 1) / list.length * 100}%"></i></div></div>
+  <div class="qwrap">
+    <div class="meta"><span class="num">問${it.n}</span><span class="chip">${esc(it.k === "q" ? it.q.c : "危険予測")}</span>${lidOn() ? `<span class="chip">${esc((CAT[it.k === "q" ? it.q.c : "危険予測"] || {}).id)}</span>` : ""}${!exam && LN() ? `<span class="chip">ルール：${esc(uT(unitOf(it)).jp)}</span>` : ""}</div>
+    ${body}${fb}
+    <div class="nav">
+      <button class="btn alt" id="prev" ${run.idx === 0 ? "disabled" : ""}>${G("前へ", "Kembali")}</button>
+      ${last ? `<button class="btn grow" id="grade">${G("点数を見る", "Lihat nilai")}</button>` : `<button class="btn grow" id="next">${G("次へ", "Lanjut")}</button>`}
+    </div>
+    <details class="grid"><summary>${GI(`問題の番号から選ぶ（${done} / ${list.length}）`, "Pilih nomor soal")}</summary><div class="cells">${list.map((x, k) => `<button data-go="${k}" class="${answered(x, run.a) ? "done" : ""} ${k === run.idx ? "cur" : ""}">${x.n}</button>`).join("")}</div></details>
+  </div>
+  ${it.k === "q" ? `<div class="answer"><div class="in"><button class="big o ${bigCls(1)}" data-v="1"><span>○</span><b class="lbl">${G("正しい", "Benar")}</b></button><button class="big x ${bigCls(0)}" data-v="0"><span>×</span><b class="lbl">${G("まちがい", "Salah")}</b></button></div></div>` : ""}`;
+  const go = k => { run.idx = Math.max(0, Math.min(list.length - 1, k)); save("run", run); test(); window.scrollTo(0, 0); };
+  $("#back").onclick = () => { save("run", run); home(); };
+  $("#prev").onclick = () => go(run.idx - 1);
+  if ($("#next")) $("#next").onclick = () => go(run.idx + 1);
+  if ($("#grade")) $("#grade").onclick = () => {
+    const left = list.length - done;
+    if (left && !$("#grade").dataset.sure) { $("#grade").dataset.sure = 1; $("#grade").innerHTML = G(`まだ答えていない問題が${left}問あります。もう一度おすと点数を見ます`, `${left} soal belum dijawab. Tekan lagi untuk melihat nilai`); return; }
+    result();
+  };
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+  bindRet();
+  app.querySelectorAll(".big").forEach(b => b.onclick = () => {
+    if (show) return;
+    run.a.q[it.i] = +b.dataset.v; save("run", run);
+    if (exam && !last) go(run.idx + 1); else test();
+  });
+  app.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => {
+    if (show) return;
+    run.a.s[it.i][+b.dataset.sub] = +b.dataset.v; save("run", run); test();
+  });
+  clearInterval(timer);
+  if (exam) {
+    const tick = () => {
+      const s = Math.max(0, 1800 - Math.floor((Date.now() - run.startAt) / 1000));
+      const c = $("#clock"); if (c) c.textContent = `残り ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      if (s === 0) { clearInterval(timer); result(); }
+    };
+    tick(); timer = setInterval(tick, 1000);
+  }
+}
+
+function result(filter) {
+  clearInterval(timer);
+  const t = DATA.tests.find(x => x.n === run.t);
+  const all = items(t);
+  const list = run.only ? all.filter(it => run.only.includes(it.n)) : all;
+  if (!run.done) {
+    run.done = true; run.secs = Math.floor((Date.now() - run.startAt) / 1000); save("run", run);
+    list.forEach(it => { if (answered(it, run.a)) last[t.n + "-" + it.n] = isRight(it, t, run.a) ? 1 : 0; }); save("last", last);
+    if (!run.only) { const p = score(t, run.a); if (!best[t.n] || p > best[t.n].p) { best[t.n] = { p }; save("best", best); } }
+  }
+  const p = score(t, run.a), max = run.only ? list.reduce((m, it) => m + (it.k === "q" ? 1 : 2), 0) : 50;
+  const pts = run.only ? list.reduce((m, it) => m + (isRight(it, t, run.a) ? (it.k === "q" ? 1 : 2) : 0), 0) : p;
+  const wrong = list.filter(it => !isRight(it, t, run.a));
+  const shown = filter === "all" ? list : wrong;
+  const mark = v => v == null ? "答えていない" : v ? "○" : "×";
+  const wc = {}; wrong.forEach(it => { const u = unitOf(it); wc[u] = (wc[u] || 0) + 1; });
+  const weak = Object.entries(wc).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  app.innerHTML = `
+  <div class="bar"><div class="wrap"><button class="back" id="back">← もどる</button><span class="t">テスト${t.n} の点数</span></div></div>
+  <div class="res"><div class="wrap">
+    <div class="score"><div><div class="big2">${pts}</div><div class="of">/ ${max}点${run.only ? "（もう一度）" : ""}</div></div>
+    ${run.only ? "" : `<div class="stamp ${p >= 45 ? "pass" : "fail"}">${p >= 45 ? G("合格", "Lulus") : G("不合格", "Belum lulus")}</div>`}</div>
+    <p>${run.only ? "まちがえた問題を、もう一度やりました。" : `45点で合格です。`}まちがい ${wrong.length}問 ・ かかった時間 ${Math.floor(run.secs / 60)}分${run.secs % 60}秒${lidOn() ? `<small class="g">${run.only ? "" : "Lulus jika 45 poin. "}Salah ${wrong.length} soal · Waktu ${Math.floor(run.secs / 60)} menit ${run.secs % 60} detik</small>` : ""}</p>
+  </div></div>
+  <div class="wrap list">
+    <div class="filters">
+      <button class="btn ${filter === "all" ? "alt" : ""}" id="fw">${G(`まちがいだけ（${wrong.length}）`, "Hanya yang salah")}</button>
+      <button class="btn ${filter === "all" ? "" : "alt"}" id="fa">${G(`ぜんぶ（${list.length}）`, "Semua")}</button>
+      ${wrong.length ? `<button class="btn alt" id="redo">${G("まちがえた問題をもう一度", "Ulangi yang salah")}</button>` : ""}
+      <button class="btn alt" id="again">${G("はじめからもう一度", "Ulangi dari awal")}</button>
+    </div>
+    ${weak.length && LN() ? `<div class="weak"><h3>${GI("まちがいが多かったルール", "Aturan yang sering salah")}</h3>${weak.map(([u, c]) => `<a href="#learn-${u}" data-ret="result"><span class="wl">${esc(uT(+u).jp)}${idT(uT(+u)) ? `<small class="g">${esc(idT(uT(+u)))}</small>` : ""}</span> <span>まちがい ${c}問 →</span></a>`).join("")}</div>` : ""}
+    ${shown.length ? shown.map(it => {
+      const ok = isRight(it, t, run.a);
+      if (it.k === "q") return `<div class="item ${ok ? "" : "bad"}"><div class="h">問${it.n} ${ok ? "○ 正解" : "× まちがい"}<span class="m">あなたの答え ${mark(run.a.q[it.i])} ・ 正しい答え ${it.q.a ? "○" : "×"} ・ ${esc(it.q.c)}</span></div><p>${esc(it.q.jp)}</p><p>${esc(it.q.xj)}</p><p class="id">${esc(it.q.xi)}</p>${ok ? "" : uLink(unitOf(it), "result")}</div>`;
+      return `<div class="item ${ok ? "" : "bad"}"><div class="h">問${it.n} 危険予測 ${ok ? "○ 正解（2点）" : "× まちがい"}</div><p>${esc(it.s.jp)}</p>${it.s.subs.map((b, j) => `<p><b>(${j + 1})</b> ${esc(b.jp)}<br><span class="m">あなたの答え ${mark(run.a.s[it.i][j])} ・ 正しい答え ${b.a ? "○" : "×"}</span></p><p>${esc(b.xj)}</p><p class="id">${esc(b.xi)}</p>`).join("")}${ok ? "" : uLink(12, "result")}</div>`;
+    }).join("") : `<p>${GI("ぜんぶ正解です。", "Semua benar.")}</p>`}
+  </div>`;
+  $("#back").onclick = home;
+  $("#fw").onclick = () => result("wrong");
+  $("#fa").onclick = () => result("all");
+  $("#again").onclick = () => start(t.n);
+  if ($("#redo")) $("#redo").onclick = () => start(t.n, wrong.map(it => it.n));
+  bindRet();
+}
+
+/* ---------- 学習ページ ---------- */
+let last = load("last", {}), ret = null;
+const LN = () => window.LEARN || null;
+const unitOf = it => it.k === "q" ? (it.q.u || 1) : 12;
+const uT = u => { const L = LN(); const x = L && L.UNITS.find(v => v.n === u); return x ? x.t : { jp: "", en: "", id: "" }; };
+const uLink = (u, from) => LN() ? `<a class="ulink" href="#learn-${u}" data-ret="${from}">${GI(`ルールを読む：${esc(uT(u).jp)} →`, "Baca aturannya")}</a>` : "";
+const rec = (t, it, ok) => { last[t + "-" + it.n] = ok ? 1 : 0; save("last", last); };
+function uStat(u) {
+  let r = 0, n = 0;
+  DATA.tests.forEach(t => items(t).forEach(it => { if (unitOf(it) !== u) return; const v = last[t.n + "-" + it.n]; if (v != null) { n++; r += v; } }));
+  return { r, n };
+}
+const statTxt = u => { const s = uStat(u); return s.n ? `○ ${s.r} / ${s.n}問` : GI("まだやっていません", "Belum dicoba"); };
+const tr2 = o => idT(o) ? `<small>${esc(idT(o))}</small>` : "";
+const langSeg = () => `<div class="opts"><div class="opt">${G("インドネシア語", "Bahasa Indonesia")} <span class="seg" id="lid">${[[true,"出す","Tampil"],[false,"出さない","Tidak"]].map(([v,l,i])=>`<button data-v="${v}" aria-pressed="${lidOn()===v}">${G(l, i)}</button>`).join("")}</span></div></div>`;
+const bindLang = again => app.querySelectorAll("#lid button").forEach(b => b.onclick = () => { opt.lid = b.dataset.v === "true"; save("opt", opt); again(); });
+function bindRet() { app.querySelectorAll("[data-ret]").forEach(a => a.onclick = () => { ret = a.dataset.ret || null; }); }
+function goRet() {
+  const r = ret; ret = null;
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (r === "test" && run && !run.done) test(); else if (r === "result" && run && run.done) result(); else home();
+  window.scrollTo(0, 0);
+}
+const backBtn = () => `<button class="back" id="back">${ret === "test" ? "← 問題にもどる" : ret === "result" ? "← 点数にもどる" : "← もどる"}</button>`;
+function unitTiles() {
+  const L = LN(); if (!L) return "";
+  return `<div class="units">${L.UNITS.map(u => `<a class="utile" href="#learn-${u.n}" style="--c:${u.col}"><span class="uic">${esc(u.ic)}</span><span><b>${u.n}. ${esc(u.t.jp)}</b>${idT(u.t) ? `<small>${esc(idT(u.t))}</small>` : ""}<small>${statTxt(u.n)}</small></span></a>`).join("")}
+    <a class="utile" href="#numbers"><span class="uic" style="--c:#14213a;font-size:16px">123</span><span><b>おぼえる数字</b><small>${GI("テストによく出る数字", "Angka penting untuk ujian")}</small></span></a></div>`;
+}
+function learnIndex() {
+  clearInterval(timer);
+  app.innerHTML = `<div class="bar"><div class="wrap">${backBtn()}<span class="t">ルールを読む</span></div></div>
+  <div class="uband"><div class="wrap"><h1>${G("ルールを読む", "Baca aturan")}</h1><p class="lead">1つのテーマは1〜2分で読めます。動く絵を見て、まんがを読んで、さいごに問題をやってみましょう。${tr2({ id: "Satu tema bisa dibaca 1–2 menit. Lihat gambar bergerak, baca komik, lalu coba soalnya." })}</p>${langSeg()}</div></div>
+  <div class="lwrap">${unitTiles()}</div>`;
+  $("#back").onclick = goRet; bindLang(learnIndex);
+  window.scrollTo(0, 0);
+}
+function unitQs(u) {
+  const seen = new Set(), out = [];
+  DATA.tests.forEach(t => t.q.forEach((q, i) => { if (q.u === u && !seen.has(q.jp)) { seen.add(q.jp); out.push({ t: t.n, n: i + 1, q }); } }));
+  return out;
+}
+let lqShow = 6;
+function unitPage(n, keep) {
+  clearInterval(timer);
+  const L = LN(); const u = L.UNITS.find(x => x.n === n); if (!u) return learnIndex();
+  if (!keep) lqShow = 6;
+  const qs = unitQs(n);
+  const prev = L.UNITS.find(x => x.n === n - 1), next = L.UNITS.find(x => x.n === n + 1);
+  const sc = DATA.tests.flatMap(t => t.s.map((s, i) => ({ t: t.n, i, s })));
+  app.innerHTML = `<div class="bar"><div class="wrap">${backBtn()}<span class="t">テーマ ${n} / ${L.UNITS.length}</span><a class="back lnk" style="color:#fff" href="#learn">${GI("テーマ一覧", "Daftar")}</a></div></div>
+  <div class="uband" style="--c:${u.col}"><div class="wrap">
+    <div class="hd"><span class="uic">${esc(u.ic)}</span><div><h1>${esc(u.t.jp)}</h1>${idT(u.t) ? `<p class="tr1">${esc(idT(u.t))}</p>` : ""}</div></div>
+    <p class="lead">${esc(u.lead.jp)}${tr2(u.lead)}</p>${langSeg()}
+  </div></div>
+  <div class="lwrap" style="--c:${u.col}">
+    <h2>${GI("絵で見る", "Lihat gambar")}</h2>
+    ${u.figs.map(k => { const f = L.FIGS[k]; if (!f) return ""; return `<figure class="fig" data-f="${k}"><figcaption>${esc(f.cap.jp)}${tr2(f.cap)}</figcaption>${f.html(idT, x => x.jp)}${f.replay ? `<button type="button" class="replay">▶ ${GI("もう一度", "Ulangi")}</button>` : ""}</figure>`; }).join("")}
+    <h2>${GI("ここが大事", "Yang penting")}</h2>
+    <ul class="pts">${u.pts.map(p => `<li>${esc(p.jp)}${idT(p) ? `<span class="tr2">${esc(idT(p))}</span>` : ""}</li>`).join("")}</ul>
+    ${u.trap && u.trap.length ? `<h2>${GI("まちがえやすいところ", "Sering salah")}</h2><div class="trap">${u.trap.map(p => `<p><b>${esc(p.jp)}</b>${idT(p) ? `<span class="tr2">${esc(idT(p))}</span>` : ""}</p>`).join("")}</div>` : ""}
+    ${u.manga && u.manga.length ? `<h2>${GI("まんがで見る", "Komik")}</h2><div class="manga">${u.manga.map(m => `<div class="panel${m.w === "sen" ? " r" : ""}"><div class="who">${L.chara(m.w, m.m)}${esc(L.CHARS[m.w].jp)}</div><div class="bub">${esc(m.jp)}${idT(m) ? `<small>${esc(idT(m))}</small>` : ""}</div></div>`).join("")}</div>` : ""}
+    <h2>${GI("問題をやってみる", "Coba soal")}</h2>
+    ${n === 12 ? `<p>危険予測は、どのテストも最後の2問（問47・問48）です。絵を見て、3つとも正しく答えると2点です。${tr2({ id: "Prediksi bahaya ada di 2 soal terakhir tiap tes (no. 47 dan 48). Lihat gambarnya; 3 jawaban benar = 2 poin." })}</p><div class="units">${sc.map(x => `<a class="utile" href="#test-${x.t}-${x.s.n}"><span class="uic" style="--c:#e0901a">!</span><span><b>テスト${x.t} 問${x.s.n}</b><small>${esc(x.s.jp).slice(0, 34)}…</small></span></a>`).join("")}</div>` : ""}
+    ${qs.length ? `<p class="lq src">${qs.length}問（5つのテストから集めました。同じ問題は1つにしています）</p>
+    <div id="lqs">${qs.slice(0, lqShow).map((x, k) => lqCard(x, k)).join("")}</div>
+    ${qs.length > lqShow ? `<button class="btn alt" id="more">もっと見る（あと${qs.length - lqShow}問）</button>` : ""}` : ""}
+    <div class="unav">${prev ? `<a href="#learn-${prev.n}"><small>← 前のテーマ</small>${esc(prev.t.jp)}</a>` : `<a href="#learn"><small>←</small>テーマ一覧</a>`}${next ? `<a class="nx" href="#learn-${next.n}"><small>次のテーマ →</small>${esc(next.t.jp)}</a>` : `<a class="nx" href="#numbers"><small>→</small>おぼえる数字</a>`}</div>
+  </div>`;
+  $("#back").onclick = goRet; bindLang(() => unitPage(n, true));
+  app.querySelectorAll(".fig").forEach(el => { const f = L.FIGS[el.dataset.f]; if (f && f.init) try { f.init(el, idT, x => x.jp); } catch (e) {} });
+  if ($("#more")) $("#more").onclick = () => { lqShow += 6; unitPage(n, true); };
+  bindLq(qs);
+  if (!keep) window.scrollTo(0, 0);
+}
+const lqAns = {};
+function lqCard(x, k) {
+  const key = x.t + "-" + x.n, v = lqAns[key];
+  const st = c => v == null ? "" : (c === x.q.a ? "right" : (v === c ? "wrong" : ""));
+  return `<div class="lq"><p class="jp">${esc(x.q.jp)}</p>${idT(x.q) ? `<p class="tr">${esc(idT(x.q))}</p>` : ""}
+    <div class="mini"><button class="o ${st(1)}" data-lq="${k}" data-v="1" aria-label="正しい">○</button><button class="x ${st(0)}" data-lq="${k}" data-v="0" aria-label="まちがい">×</button></div>
+    ${v == null ? "" : `<div class="fb ${v === x.q.a ? "ok" : "ng"}"><h3>${v === x.q.a ? GI("正解", "Benar") : GI("まちがい", "Salah")} ・ 答えは ${x.q.a ? "○" : "×"}</h3><p>${esc(x.q.xj)}</p><p class="id">${esc(x.q.xi)}</p></div>`}
+    <span class="src">テスト${x.t} 問${x.n}</span></div>`;
+}
+function bindLq(qs) {
+  app.querySelectorAll("[data-lq]").forEach(b => b.onclick = () => {
+    const x = qs[+b.dataset.lq], key = x.t + "-" + x.n;
+    if (lqAns[key] != null) return;
+    lqAns[key] = +b.dataset.v; last[key] = lqAns[key] === x.q.a ? 1 : 0; save("last", last);
+    const card = b.closest(".lq"); card.outerHTML = lqCard(x, +b.dataset.lq); bindLq(qs);
+  });
+}
+function numbers() {
+  clearInterval(timer);
+  const L = LN();
+  app.innerHTML = `<div class="bar"><div class="wrap">${backBtn()}<span class="t">おぼえる数字</span><a class="back lnk" style="color:#fff" href="#learn">${GI("テーマ一覧", "Daftar")}</a></div></div>
+  <div class="uband" style="--c:#14213a"><div class="wrap"><h1>${G("おぼえる数字", "Angka penting")}</h1><p class="lead">テストによく出る数字です。タップすると、そのルールの説明を読めます。${tr2({ id: "Angka yang sering muncul di ujian. Ketuk untuk membaca penjelasan aturannya." })}</p>${langSeg()}</div></div>
+  <div class="lwrap"><div class="nums">${L.NUMS.map(g => `<section class="ngrp"><h2>${esc(g.h.jp)}${idT(g.h) ? ` <small style="font-weight:500;opacity:.8">${esc(idT(g.h))}</small>` : ""}</h2>${g.rows.map(([v, t, u]) => `<a class="nrow" href="#learn-${u}"><b>${esc(v)}</b><span>${esc(t.jp)}${tr2(t)}</span></a>`).join("")}</section>`).join("")}</div></div>`;
+  $("#back").onclick = goRet; bindLang(numbers);
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const h = location.hash, clr = () => history.replaceState(null, "", location.pathname + location.search);
+  let m;
+  if ((m = h.match(/^#test-([1-5])$/))) { clr(); start(+m[1]); }
+  else if ((m = h.match(/^#test-([1-5])-([0-9]+)$/))) { clr(); start(+m[1], [+m[2]]); }
+  else if (h === "#learn" && LN()) learnIndex();
+  else if ((m = h.match(/^#learn-([0-9]+)$/)) && LN()) unitPage(+m[1]);
+  else if (h === "#numbers" && LN()) numbers();
+  else if (!h && ret) goRet();
+  else home();
+}
+
+fetch("tests.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  DATA = d; CAT = d.cat; route();
+  window.addEventListener("hashchange", route);
+}).catch(() => { app.innerHTML = `<div class="top"><div class="wrap"><h1>原付 学科テスト 1〜5</h1><p>問題を読み込めませんでした。ページを再読み込みしてください。</p></div></div>`; });
+}
+</script>
+</body>
+</html>
