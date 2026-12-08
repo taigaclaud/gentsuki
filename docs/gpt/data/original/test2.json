@@ -1,0 +1,1009 @@
+{
+ "test": 2,
+ "title": {
+  "ja": "原付 テスト2（オリジナル）",
+  "id": "Tes Gentsuki 2"
+ },
+ "questions": [
+  {
+   "id": "t2-q01",
+   "test": 2,
+   "no": 1,
+   "type": "tf",
+   "category": "原付・基本",
+   "answer": true,
+   "unit": 1,
+   "text": {
+    "ja": "普通自動車の運転免許を持っていれば、原付を運転することができる。",
+    "en": "If you hold a regular motor vehicle (普通自動車) license, you can ride a moped.",
+    "id": "Jika memiliki SIM kendaraan bermotor biasa (普通自動車), Anda dapat mengendarai gentsuki."
+   },
+   "explanation": {
+    "ja": "普通免許があれば、原付も運転できます。",
+    "id": "Jika memiliki SIM biasa (futsū menkyo), Anda juga dapat mengendarai gentsuki."
+   },
+   "basis": "道路交通法 第85条第2項"
+  },
+  {
+   "id": "t2-q02",
+   "test": 2,
+   "no": 2,
+   "type": "tf",
+   "category": "原付・基本",
+   "answer": false,
+   "unit": 1,
+   "text": {
+    "ja": "原付免許を受けていれば、小型特殊自動車も運転することができる。",
+    "en": "If you have a moped license, you can also drive a small special motor vehicle (小型特殊自動車).",
+    "id": "Jika memiliki SIM gentsuki, Anda juga dapat mengemudikan kendaraan khusus kecil (小型特殊自動車)."
+   },
+   "explanation": {
+    "ja": "原付免許で運転できるのは原付だけです。小型特殊自動車を運転するには、小型特殊免許などが必要です。",
+    "id": "Dengan SIM gentsuki, Anda hanya dapat mengendarai gentsuki. Untuk mengemudikan kendaraan khusus kecil, diperlukan SIM kendaraan khusus kecil atau SIM lain yang sesuai."
+   },
+   "basis": "道路交通法 第85条第1項（表）・第2項"
+  },
+  {
+   "id": "t2-q03",
+   "test": 2,
+   "no": 3,
+   "type": "tf",
+   "category": "原付・基本",
+   "answer": false,
+   "unit": 1,
+   "text": {
+    "ja": "自賠責保険の証明書は、なくさないように家に置いておき、原付には備え付けなくてよい。",
+    "en": "To avoid losing it, you may keep the compulsory automobile liability insurance (自賠責保険) certificate at home and do not need to keep it on the moped.",
+    "id": "Agar tidak hilang, sertifikat asuransi jibaiseki (自賠責保険) boleh disimpan di rumah dan tidak perlu disimpan di gentsuki."
+   },
+   "explanation": {
+    "ja": "自賠責保険の証明書は、原付に備え付けておかなければなりません。",
+    "id": "Sertifikat asuransi jibaiseki harus selalu disimpan di gentsuki."
+   },
+   "basis": "自動車損害賠償保障法 第8条"
+  },
+  {
+   "id": "t2-q04",
+   "test": 2,
+   "no": 4,
+   "type": "tf",
+   "category": "原付・装備",
+   "answer": false,
+   "unit": 2,
+   "text": {
+    "ja": "乗車用ヘルメットは、頭にのせていれば、あごひもを締めなくてもよい。",
+    "en": "As long as the riding helmet is on your head, you do not need to fasten the chin strap.",
+    "id": "Selama helm berkendara sudah terpasang di kepala, tali dagunya tidak perlu dikencangkan."
+   },
+   "explanation": {
+    "ja": "ヘルメットは、あごひもをしっかり締めてかぶります。締めていないと、転んだときに脱げてしまいます。",
+    "id": "Pakailah helm dengan tali dagu yang terpasang kencang. Jika tidak dikencangkan, helm akan terlepas saat Anda jatuh."
+   },
+   "basis": "道路交通法 第71条の4第2項、道路交通法施行規則 第9条の5第5号、交通の教則（第8章第1節2「乗車用ヘルメットの着用」）"
+  },
+  {
+   "id": "t2-q05",
+   "test": 2,
+   "no": 5,
+   "type": "tf",
+   "category": "原付・点検",
+   "answer": true,
+   "unit": 2,
+   "text": {
+    "ja": "運転する前にブレーキのききが悪いことに気づいたときは、直してから運転しなければならない。",
+    "en": "If you notice before riding that the brakes are not working well, you must repair them before riding.",
+    "id": "Jika sebelum berkendara Anda menyadari bahwa rem kurang berfungsi dengan baik, Anda harus memperbaikinya dulu sebelum berkendara."
+   },
+   "explanation": {
+    "ja": "ブレーキなどがよくない車は、事故のもとです。直してから運転します。",
+    "id": "Kendaraan yang remnya atau bagian lainnya tidak baik dapat menyebabkan kecelakaan. Perbaiki dulu, baru berkendara."
+   },
+   "basis": "道路交通法 第62条"
+  },
+  {
+   "id": "t2-q06",
+   "test": 2,
+   "no": 6,
+   "type": "tf",
+   "category": "運転者の心得",
+   "answer": true,
+   "unit": 2,
+   "text": {
+    "ja": "げたやハイヒールなど、運転の操作をさまたげるはき物で運転してはならない。",
+    "en": "You must not drive wearing footwear that interferes with operating the vehicle, such as geta (wooden clogs) or high heels.",
+    "id": "Anda tidak boleh mengemudi dengan memakai alas kaki yang mengganggu pengoperasian kendaraan, seperti geta (sandal kayu) atau sepatu hak tinggi."
+   },
+   "explanation": {
+    "ja": "げたやハイヒールなどは、ブレーキなどの操作がしにくくなります。運転しやすいくつをはきます。",
+    "id": "Geta, sepatu hak tinggi, dan sejenisnya membuat Anda sulit mengoperasikan rem dan bagian lainnya. Pakailah sepatu yang nyaman untuk mengemudi."
+   },
+   "basis": "道路交通法 第71条第6号（都道府県公安委員会規則）"
+  },
+  {
+   "id": "t2-q07",
+   "test": 2,
+   "no": 7,
+   "type": "tf",
+   "category": "運転者の心得",
+   "answer": false,
+   "unit": 2,
+   "text": {
+    "ja": "ハンドルに取り付けたスマートフォンの地図であれば、走りながら画面をじっと見続けてもよい。",
+    "en": "If it is a map on a smartphone mounted on the handlebars, you may keep staring at the screen while riding.",
+    "id": "Jika itu peta di ponsel pintar yang dipasang di setang, Anda boleh terus menatap layarnya sambil berkendara."
+   },
+   "explanation": {
+    "ja": "走っている間に、取り付けたスマートフォンの画面でもじっと見続けてはいけません。見るときは安全な場所に止まってからにします。",
+    "id": "Selama berkendara, Anda tidak boleh terus menatap layar ponsel pintar, walaupun ponsel itu terpasang di kendaraan. Jika ingin melihatnya, berhentilah dulu di tempat yang aman."
+   },
+   "basis": "道路交通法 第71条第5号の5"
+  },
+  {
+   "id": "t2-q08",
+   "test": 2,
+   "no": 8,
+   "type": "tf",
+   "category": "運転者の心得",
+   "answer": true,
+   "unit": 2,
+   "text": {
+    "ja": "酒を飲んだ人に、原付を貸してはならない。",
+    "en": "You must not lend a moped to a person who has been drinking alcohol.",
+    "id": "Anda tidak boleh meminjamkan gentsuki kepada orang yang sudah minum minuman beralkohol."
+   },
+   "explanation": {
+    "ja": "酒を飲んだ人が運転するおそれがあるときは、車を貸してはいけません。貸した人も罰せられます。",
+    "id": "Jika orang yang sudah minum alkohol mungkin akan mengemudi, Anda tidak boleh meminjamkan kendaraan kepadanya. Orang yang meminjamkan juga akan dihukum."
+   },
+   "basis": "道路交通法 第65条第2項"
+  },
+  {
+   "id": "t2-q09",
+   "test": 2,
+   "no": 9,
+   "type": "tf",
+   "category": "原付・装備",
+   "answer": true,
+   "unit": 3,
+   "text": {
+    "ja": "原付に荷物を積むときは、積載装置（荷台）の左右からそれぞれ0.15メートルまではみ出してよい。",
+    "en": "When loading cargo on a moped, the cargo may extend up to 0.15 meters beyond each of the left and right sides of the loading device (carrier).",
+    "id": "Saat memuat barang pada gentsuki, barang boleh menonjol sampai 0,15 meter dari masing-masing sisi kiri dan kanan rak barang."
+   },
+   "explanation": {
+    "ja": "原付の荷物は、荷台の左右からそれぞれ0.15メートルまで、前後からはそれぞれ0.3メートルまではみ出してよいことになっています。",
+    "id": "Barang pada gentsuki boleh menonjol sampai 0,15 meter dari masing-masing sisi kiri dan kanan rak barang, dan sampai 0,3 meter dari masing-masing sisi depan dan belakang."
+   },
+   "basis": "道路交通法施行令 第23条第4号ロ"
+  },
+  {
+   "id": "t2-q10",
+   "test": 2,
+   "no": 10,
+   "type": "tf",
+   "category": "原付・装備",
+   "answer": false,
+   "unit": 3,
+   "text": {
+    "ja": "原付でリヤカーをけん引するとき、リヤカーに積める荷物の重さは300キログラムまでである。",
+    "en": "When a moped tows a rear cart (リヤカー), the cargo that can be loaded on the rear cart is up to 300 kilograms.",
+    "id": "Saat gentsuki menarik gerobak (リヤカー), berat barang yang boleh dimuat di gerobak itu adalah sampai 300 kilogram."
+   },
+   "explanation": {
+    "ja": "原付がけん引するリヤカーに積める荷物は、120キログラムまでです。",
+    "id": "Barang yang boleh dimuat di gerobak yang ditarik oleh gentsuki adalah sampai 120 kilogram."
+   },
+   "basis": "道路交通法施行令 第23条第2号"
+  },
+  {
+   "id": "t2-q11",
+   "test": 2,
+   "no": 11,
+   "type": "tf",
+   "category": "信号・標識",
+   "answer": true,
+   "unit": 4,
+   "text": {
+    "ja": "青色の灯火の信号でも、二段階右折しなければならない交差点では、原付は小回りで右折してはならない。",
+    "en": "Even at a green light, at an intersection where a two-stage right turn is required, a moped must not make a direct right turn (小回り).",
+    "id": "Walaupun lampu menyala hijau, di persimpangan yang mewajibkan belok kanan dua tahap, gentsuki tidak boleh belok kanan langsung (小回り)."
+   },
+   "explanation": {
+    "ja": "二段階右折が必要な交差点では、青信号でも原付は小回りの右折はできません。交差点の向こう側まで直進し、そこで向きを変えます。",
+    "id": "Di persimpangan yang mewajibkan belok kanan dua tahap, gentsuki tidak boleh belok kanan langsung (小回り), walaupun lampu hijau. Berjalanlah lurus sampai ke seberang persimpangan, lalu ubah arah di sana."
+   },
+   "basis": "道路交通法施行令 第2条第1項"
+  },
+  {
+   "id": "t2-q12",
+   "test": 2,
+   "no": 12,
+   "type": "tf",
+   "category": "信号・標識",
+   "answer": false,
+   "unit": 4,
+   "text": {
+    "ja": "右向きの青色の矢印の信号では、二段階右折しなければならない原付も、矢印にしたがって右折することができる。",
+    "en": "At a green right-pointing arrow signal, even a moped that is required to make a two-stage right turn may turn right following the arrow.",
+    "id": "Pada lampu panah hijau yang menunjuk ke kanan, gentsuki yang wajib belok kanan dua tahap pun boleh belok kanan mengikuti panah."
+   },
+   "explanation": {
+    "ja": "右向きの青い矢印が出ていても、二段階右折しなければならない原付は右折できません。",
+    "id": "Walaupun lampu panah hijau ke kanan menyala, gentsuki yang wajib belok kanan dua tahap tidak boleh belok kanan."
+   },
+   "basis": "道路交通法施行令 第2条第1項"
+  },
+  {
+   "id": "t2-q13",
+   "test": 2,
+   "no": 13,
+   "type": "tf",
+   "category": "信号・標識",
+   "answer": false,
+   "unit": 4,
+   "text": {
+    "ja": "警察官が腕を水平に上げているとき、警察官と向かい合っている交通は、青色の信号と同じ意味である。",
+    "en": "When a police officer holds their arms out horizontally, for traffic facing the officer it has the same meaning as a green light.",
+    "id": "Saat polisi mengangkat lengan secara horizontal, bagi lalu lintas yang berhadapan dengan polisi itu, artinya sama dengan lampu hijau."
+   },
+   "explanation": {
+    "ja": "腕を水平に上げているとき、警察官と向かい合う方向と背中側の交通は赤色の信号と同じです。腕と同じ向き（平行）の交通は青色と同じです。",
+    "id": "Saat polisi mengangkat lengan secara horizontal, lalu lintas yang berhadapan dengan polisi dan yang berada di belakang punggungnya sama dengan lampu merah. Lalu lintas yang searah (sejajar) dengan lengannya sama dengan lampu hijau."
+   },
+   "basis": "道路交通法施行令 第4条第1項"
+  },
+  {
+   "id": "t2-q14",
+   "test": 2,
+   "no": 14,
+   "type": "tf",
+   "category": "信号・標識",
+   "answer": true,
+   "unit": 4,
+   "text": {
+    "ja": "進路を変えるときの合図は、進路を変えようとするときの約3秒前に出す。",
+    "en": "When changing course, you give the signal about 3 seconds before you intend to change course.",
+    "id": "Tanda saat berpindah jalur diberikan sekitar 3 detik sebelum Anda akan berpindah jalur."
+   },
+   "explanation": {
+    "ja": "進路を変えるときは、変える約3秒前に合図を出します。",
+    "id": "Saat berpindah jalur, berikan tanda sekitar 3 detik sebelum berpindah."
+   },
+   "basis": "道路交通法施行令 第21条"
+  },
+  {
+   "id": "t2-q15",
+   "test": 2,
+   "no": 15,
+   "type": "tf",
+   "category": "信号・標識",
+   "answer": true,
+   "unit": 4,
+   "text": {
+    "ja": "手で左折の合図をするときは、右腕のひじを垂直に上に曲げるか、左腕を水平にのばす。",
+    "en": "To give a left-turn signal by hand, you either bend your right arm upward at the elbow so the forearm is vertical, or extend your left arm horizontally.",
+    "id": "Saat memberi tanda belok kiri dengan tangan, tekuk siku lengan kanan ke atas secara vertikal, atau rentangkan lengan kiri secara horizontal."
+   },
+   "explanation": {
+    "ja": "左折の手の合図は、右腕のひじを上に曲げるか、左腕を横に水平にのばします。",
+    "id": "Tanda tangan untuk belok kiri adalah menekuk siku lengan kanan ke atas, atau merentangkan lengan kiri ke samping secara horizontal."
+   },
+   "basis": "道路交通法施行令 第21条"
+  },
+  {
+   "id": "t2-q16",
+   "test": 2,
+   "no": 16,
+   "type": "tf",
+   "category": "原付・通行方法",
+   "answer": false,
+   "unit": 5,
+   "text": {
+    "ja": "車両通行帯のない道路では、原付は道路の中央寄りを通行するのが原則である。",
+    "en": "On a road without traffic lanes, as a rule a moped travels toward the center of the road.",
+    "id": "Di jalan tanpa lajur kendaraan, pada dasarnya gentsuki melaju di bagian yang dekat dengan tengah jalan."
+   },
+   "explanation": {
+    "ja": "車両通行帯のない道路では、原付は道路の左側に寄って通行します。",
+    "id": "Di jalan tanpa lajur kendaraan, gentsuki melaju dengan merapat ke sisi kiri jalan."
+   },
+   "basis": "道路交通法 第18条第1項"
+  },
+  {
+   "id": "t2-q17",
+   "test": 2,
+   "no": 17,
+   "type": "tf",
+   "category": "通行方法",
+   "answer": false,
+   "unit": 5,
+   "text": {
+    "ja": "原付は、路面電車の通る軌道敷内を自由に通行してよい。",
+    "en": "A moped may travel freely within the streetcar track area.",
+    "id": "Gentsuki boleh melaju dengan bebas di area rel trem."
+   },
+   "explanation": {
+    "ja": "軌道敷内は、右左折するときや横断するとき、危険を避けるためやむを得ないときなどのほかは、通行できません。",
+    "id": "Area rel trem tidak boleh dilewati, kecuali saat belok kanan atau kiri, saat menyeberang, saat terpaksa untuk menghindari bahaya, dan dalam keadaan tertentu lainnya."
+   },
+   "basis": "道路交通法 第21条第1項"
+  },
+  {
+   "id": "t2-q18",
+   "test": 2,
+   "no": 18,
+   "type": "tf",
+   "category": "通行方法",
+   "answer": true,
+   "unit": 5,
+   "text": {
+    "ja": "車両通行帯の境目が黄色の線で示されているところでは、その線をこえて進路を変えてはならない。",
+    "en": "Where the boundary between traffic lanes is marked with a yellow line, you must not change course across that line.",
+    "id": "Di tempat yang batas antarlajur kendaraannya ditandai dengan garis kuning, Anda tidak boleh berpindah jalur melewati garis itu."
+   },
+   "explanation": {
+    "ja": "黄色の線で区切られた車両通行帯では、進路変更が禁止されています。",
+    "id": "Pada lajur kendaraan yang dipisahkan dengan garis kuning, berpindah jalur dilarang."
+   },
+   "basis": "道路交通法 第26条の2第3項"
+  },
+  {
+   "id": "t2-q19",
+   "test": 2,
+   "no": 19,
+   "type": "tf",
+   "category": "原付・通行方法",
+   "answer": true,
+   "unit": 5,
+   "text": {
+    "ja": "路線バスなどの専用通行帯は、原付も通行することができる。",
+    "en": "Mopeds may also travel in exclusive lanes such as those for route buses.",
+    "id": "Gentsuki juga boleh melaju di lajur khusus untuk bus umum (bus trayek) dan sejenisnya."
+   },
+   "explanation": {
+    "ja": "原付、小型特殊自動車、自転車などの軽車両は、専用通行帯を通ることができます。",
+    "id": "Gentsuki, kendaraan khusus kecil, dan kendaraan ringan seperti sepeda boleh melewati lajur khusus."
+   },
+   "basis": "道路交通法 第20条第2項、道路標識、区画線及び道路標示に関する命令 別表第1（専用通行帯 327の4）、交通の教則（第5章第2節6「路線バスなどの優先」）"
+  },
+  {
+   "id": "t2-q20",
+   "test": 2,
+   "no": 20,
+   "type": "tf",
+   "category": "信号・標識",
+   "answer": true,
+   "unit": 5,
+   "text": {
+    "ja": "この標識がある道路は、原付で通行してはならない。",
+    "en": "You must not ride a moped on a road with this sign.",
+    "id": "Jalan yang memiliki rambu ini tidak boleh dilewati dengan gentsuki."
+   },
+   "explanation": {
+    "ja": "「車両通行止め」の標識です。車両は通ることができません。",
+    "id": "Ini adalah rambu 'Jalan Ditutup untuk Kendaraan' (車両通行止め). Kendaraan tidak boleh lewat."
+   },
+   "basis": "道路標識、区画線及び道路標示に関する命令 別表第1（車両通行止め）、道路交通法 第8条第1項",
+   "image": "img/o/sign_closed.svg",
+   "image_png": "docs/gpt/images/original/sign_closed.png"
+  },
+  {
+   "id": "t2-q21",
+   "test": 2,
+   "no": 21,
+   "type": "tf",
+   "category": "信号・標識",
+   "answer": false,
+   "unit": 5,
+   "text": {
+    "ja": "この標識がある道路では、原付は矢印と反対の方向へも通行することができる。",
+    "en": "On a road with this sign, a moped may also travel in the direction opposite to the arrow.",
+    "id": "Di jalan yang memiliki rambu ini, gentsuki juga boleh melaju ke arah yang berlawanan dengan tanda panah."
+   },
+   "explanation": {
+    "ja": "「一方通行」の標識です。車両は矢印の方向にしか進めません。",
+    "id": "Ini adalah rambu 'Satu Arah' (一方通行). Kendaraan hanya boleh melaju ke arah tanda panah."
+   },
+   "basis": "道路標識、区画線及び道路標示に関する命令 別表第1（一方通行）、道路交通法 第8条第1項",
+   "image": "img/o/sign_oneway.svg",
+   "image_png": "docs/gpt/images/original/sign_oneway.png"
+  },
+  {
+   "id": "t2-q22",
+   "test": 2,
+   "no": 22,
+   "type": "tf",
+   "category": "原付・速度",
+   "answer": false,
+   "unit": 6,
+   "text": {
+    "ja": "中央線のない一般道路では、原付の最高速度は時速20キロメートルである。",
+    "en": "On a general road without a center line, the maximum speed for a moped is 20 km/h.",
+    "id": "Di jalan umum yang tidak memiliki garis tengah, kecepatan maksimum gentsuki adalah 20 km/jam."
+   },
+   "explanation": {
+    "ja": "中央線があってもなくても、原付の法定速度は時速30キロメートルです。",
+    "id": "Ada atau tidak ada garis tengah, batas kecepatan gentsuki menurut undang-undang adalah 30 km/jam."
+   },
+   "basis": "道路交通法施行令 第11条"
+  },
+  {
+   "id": "t2-q23",
+   "test": 2,
+   "no": 23,
+   "type": "tf",
+   "category": "原付・運転操作",
+   "answer": false,
+   "unit": 6,
+   "text": {
+    "ja": "カーブでは、カーブに入ってからブレーキをかけて速度を落とすのがよい。",
+    "en": "On a curve, it is best to apply the brakes and slow down after entering the curve.",
+    "id": "Di tikungan, sebaiknya Anda mengerem dan mengurangi kecepatan setelah masuk ke tikungan."
+   },
+   "explanation": {
+    "ja": "カーブに入る前の、まっすぐなところで十分に速度を落とします。カーブの中でブレーキをかけるとすべりやすくなります。",
+    "id": "Kurangi kecepatan dengan cukup di bagian jalan yang lurus sebelum masuk ke tikungan. Jika mengerem di dalam tikungan, kendaraan mudah tergelincir."
+   },
+   "basis": "交通の教則（第6章第2節2「曲がり角・カーブ」）"
+  },
+  {
+   "id": "t2-q24",
+   "test": 2,
+   "no": 24,
+   "type": "tf",
+   "category": "原付・運転操作",
+   "answer": true,
+   "unit": 6,
+   "text": {
+    "ja": "原付でブレーキをかけるときは、前輪と後輪のブレーキを同時に使うのが基本である。",
+    "en": "When braking on a moped, the basic method is to use the front and rear brakes at the same time.",
+    "id": "Saat mengerem gentsuki, pada dasarnya rem depan dan rem belakang digunakan bersamaan."
+   },
+   "explanation": {
+    "ja": "前と後ろのブレーキを同時にかけると、短い距離で安定して止まれます。",
+    "id": "Jika rem depan dan belakang digunakan bersamaan, kendaraan dapat berhenti dengan stabil dalam jarak yang pendek."
+   },
+   "basis": "交通の教則（第8章第4節「ブレーキの掛け方」2）"
+  },
+  {
+   "id": "t2-q25",
+   "test": 2,
+   "no": 25,
+   "type": "tf",
+   "category": "速度・停止距離",
+   "answer": false,
+   "unit": 6,
+   "text": {
+    "ja": "疲れているときでも、危険を感じてからブレーキがきき始めるまでに進む距離（空走距離）は変わらない。",
+    "en": "Even when you are tired, the distance traveled from sensing danger until the brakes begin to take effect (the free-running distance) does not change.",
+    "id": "Walaupun Anda lelah, jarak yang ditempuh dari saat merasa bahaya sampai rem mulai bekerja (jarak reaksi) tidak berubah."
+   },
+   "explanation": {
+    "ja": "疲れていると判断がおそくなり、空走距離が長くなります。そのぶん止まるまでの距離も長くなります。",
+    "id": "Jika lelah, penilaian Anda menjadi lambat dan jarak reaksi menjadi lebih panjang. Karena itu, jarak sampai berhenti juga menjadi lebih panjang."
+   },
+   "basis": "交通の教則（第5章第4節2「停止距離と車間距離」）"
+  },
+  {
+   "id": "t2-q26",
+   "test": 2,
+   "no": 26,
+   "type": "tf",
+   "category": "徐行・一時停止",
+   "answer": true,
+   "unit": 7,
+   "text": {
+    "ja": "徐行とは、車がすぐに停止できるような速度で進むことをいう。",
+    "en": "'Going slowly' (徐行) means traveling at a speed at which the vehicle can stop immediately.",
+    "id": "'Berjalan pelan' (徐行) berarti melaju dengan kecepatan yang memungkinkan kendaraan segera berhenti."
+   },
+   "explanation": {
+    "ja": "徐行は、すぐに止まれる速度で進むことです。目安は時速10キロメートル以下です。",
+    "id": "Berjalan pelan (徐行) adalah melaju dengan kecepatan yang memungkinkan Anda segera berhenti. Patokannya adalah 10 km/jam atau kurang."
+   },
+   "basis": "道路交通法 第2条第1項第20号"
+  },
+  {
+   "id": "t2-q27",
+   "test": 2,
+   "no": 27,
+   "type": "tf",
+   "category": "徐行・一時停止",
+   "answer": false,
+   "unit": 7,
+   "text": {
+    "ja": "上り坂の頂上付近は、見通しがよければ徐行しなくてもよい。",
+    "en": "Near the top of an uphill slope, you do not need to go slowly (徐行) if visibility is good.",
+    "id": "Di dekat puncak tanjakan, jika pandangan baik, Anda tidak perlu berjalan pelan (徐行)."
+   },
+   "explanation": {
+    "ja": "上り坂の頂上付近は、徐行しなければならない場所です。",
+    "id": "Bagian dekat puncak tanjakan adalah tempat yang wajib dilalui dengan berjalan pelan (徐行)."
+   },
+   "basis": "道路交通法 第42条第2号"
+  },
+  {
+   "id": "t2-q28",
+   "test": 2,
+   "no": 28,
+   "type": "tf",
+   "category": "徐行・一時停止",
+   "answer": true,
+   "unit": 7,
+   "text": {
+    "ja": "踏切の向こう側が混雑していて、そのまま進むと踏切の中で止まってしまうおそれがあるときは、踏切に入ってはならない。",
+    "en": "When the far side of a railroad crossing is congested and you might end up stopping inside the crossing if you go ahead, you must not enter the crossing.",
+    "id": "Jika sisi seberang perlintasan kereta api padat sehingga Anda mungkin akan berhenti di dalam perlintasan bila terus maju, Anda tidak boleh masuk ke perlintasan."
+   },
+   "explanation": {
+    "ja": "踏切の中で止まると、とても危険です。踏切の先に自分が入れるすき間があるのを確かめてから入ります。",
+    "id": "Berhenti di dalam perlintasan kereta api sangat berbahaya. Masuklah setelah memastikan ada ruang untuk Anda di seberang perlintasan."
+   },
+   "basis": "道路交通法 第50条第2項"
+  },
+  {
+   "id": "t2-q29",
+   "test": 2,
+   "no": 29,
+   "type": "tf",
+   "category": "徐行・一時停止",
+   "answer": true,
+   "unit": 7,
+   "text": {
+    "ja": "踏切を通るときは、落輪しないように、歩行者や対向車に注意しながら、やや中央寄りを通るとよい。",
+    "en": "When going through a railroad crossing, it is best to travel slightly toward the center, watching out for pedestrians and oncoming vehicles, so that your wheels do not drop off the edge.",
+    "id": "Saat melewati perlintasan kereta api, sebaiknya Anda lewat agak ke tengah sambil memperhatikan pejalan kaki dan kendaraan dari arah berlawanan, agar roda tidak terperosok keluar dari jalur."
+   },
+   "explanation": {
+    "ja": "踏切の端は、脱輪しやすく、歩行者もいます。やや中央寄りを通ります。",
+    "id": "Di bagian tepi perlintasan kereta api, roda mudah terperosok, dan juga ada pejalan kaki. Lewatlah agak ke tengah."
+   },
+   "basis": "交通の教則（第6章第1節1「一時停止と安全確認」(5)）"
+  },
+  {
+   "id": "t2-q30",
+   "test": 2,
+   "no": 30,
+   "type": "tf",
+   "category": "歩行者保護",
+   "answer": false,
+   "unit": 8,
+   "text": {
+    "ja": "子どもが一人で歩いているときは、警音器を鳴らしてから、そのままの速度で通ってよい。",
+    "en": "When a child is walking alone, you may sound your horn and then pass at the same speed.",
+    "id": "Jika ada anak yang berjalan sendirian, Anda boleh membunyikan klakson lalu lewat dengan kecepatan yang sama."
+   },
+   "explanation": {
+    "ja": "一人で歩いている子どもがいるときは、一時停止か徐行をして、安全に通れるようにします。",
+    "id": "Jika ada anak yang berjalan sendirian, berhentilah sejenak atau berjalan pelan (徐行) agar anak itu dapat lewat dengan aman."
+   },
+   "basis": "道路交通法 第71条第2号"
+  },
+  {
+   "id": "t2-q31",
+   "test": 2,
+   "no": 31,
+   "type": "tf",
+   "category": "歩行者保護",
+   "answer": false,
+   "unit": 8,
+   "text": {
+    "ja": "止まっている通学・通園バスのそばを通るときは、速度を落とさずに通ってよい。",
+    "en": "When passing a stopped school or kindergarten bus, you may pass without slowing down.",
+    "id": "Saat lewat di samping bus sekolah atau bus TK yang sedang berhenti, Anda boleh lewat tanpa mengurangi kecepatan."
+   },
+   "explanation": {
+    "ja": "止まっている通学・通園バスのそばを通るときは、徐行して安全を確かめます。子どもが急に飛び出すことがあります。",
+    "id": "Saat lewat di samping bus sekolah atau bus TK yang sedang berhenti, berjalanlah pelan (徐行) dan pastikan keadaan aman. Anak-anak bisa tiba-tiba berlari keluar."
+   },
+   "basis": "道路交通法 第71条第2号の3"
+  },
+  {
+   "id": "t2-q32",
+   "test": 2,
+   "no": 32,
+   "type": "tf",
+   "category": "歩行者保護",
+   "answer": true,
+   "unit": 8,
+   "text": {
+    "ja": "ぬかるみや水たまりのある道路では、泥や水をはねて人に迷惑をかけないように、徐行するなどしなければならない。",
+    "en": "On a road with mud or puddles, you must go slowly (徐行) or take other measures so as not to splash mud or water on people and cause them trouble.",
+    "id": "Di jalan yang berlumpur atau ada genangan air, Anda harus berjalan pelan (徐行) atau melakukan hal lain agar tidak memercikkan lumpur atau air dan mengganggu orang lain."
+   },
+   "explanation": {
+    "ja": "泥水をはねて歩行者などに迷惑をかけないよう、速度を落として通ります。",
+    "id": "Kurangi kecepatan saat lewat agar tidak memercikkan air berlumpur dan mengganggu pejalan kaki dan orang lain."
+   },
+   "basis": "道路交通法 第71条第1号"
+  },
+  {
+   "id": "t2-q33",
+   "test": 2,
+   "no": 33,
+   "type": "tf",
+   "category": "歩行者保護",
+   "answer": true,
+   "unit": 8,
+   "text": {
+    "ja": "横断歩道のない交差点やその近くで歩行者が道路を横断しているときは、その通行を妨げてはならない。",
+    "en": "When a pedestrian is crossing the road at or near an intersection without a crosswalk, you must not obstruct the pedestrian.",
+    "id": "Jika ada pejalan kaki yang sedang menyeberang jalan di persimpangan tanpa penyeberangan pejalan kaki atau di dekatnya, Anda tidak boleh menghalanginya."
+   },
+   "explanation": {
+    "ja": "横断歩道がなくても、交差点やその近くを渡っている歩行者の通行を妨げてはいけません。",
+    "id": "Walaupun tidak ada penyeberangan pejalan kaki, Anda tidak boleh menghalangi pejalan kaki yang sedang menyeberang di persimpangan atau di dekatnya."
+   },
+   "basis": "道路交通法 第38条の2"
+  },
+  {
+   "id": "t2-q34",
+   "test": 2,
+   "no": 34,
+   "type": "tf",
+   "category": "原付・右折",
+   "answer": true,
+   "unit": 9,
+   "text": {
+    "ja": "信号機などで交通整理が行われていない交差点では、片側に車両通行帯が3つある道路でも、原付は二段階右折をしない。",
+    "en": "At an intersection where traffic is not controlled by traffic lights or other means, a moped does not make a two-stage right turn, even on a road with three traffic lanes on one side.",
+    "id": "Di persimpangan yang lalu lintasnya tidak diatur oleh lampu lalu lintas dan sebagainya, gentsuki tidak melakukan belok kanan dua tahap, walaupun jalannya memiliki 3 lajur kendaraan pada satu sisi."
+   },
+   "explanation": {
+    "ja": "二段階右折が必要なのは、交通整理が行われている交差点だけです。交通整理が行われていない交差点では、小回りで右折します。",
+    "id": "Belok kanan dua tahap hanya diperlukan di persimpangan yang lalu lintasnya diatur. Di persimpangan yang lalu lintasnya tidak diatur, gentsuki belok kanan langsung (小回り)."
+   },
+   "basis": "道路交通法 第34条第5項"
+  },
+  {
+   "id": "t2-q35",
+   "test": 2,
+   "no": 35,
+   "type": "tf",
+   "category": "原付・右折",
+   "answer": true,
+   "unit": 9,
+   "text": {
+    "ja": "二段階右折では、青信号で交差点の向こう側までまっすぐ進み、そこで止まって右に向きを変え、前の信号が青になってから進む。",
+    "en": "In a two-stage right turn, you go straight to the far side of the intersection on a green light, stop there and turn to face right, and then proceed after the signal ahead turns green.",
+    "id": "Pada belok kanan dua tahap, saat lampu hijau Anda berjalan lurus sampai ke seberang persimpangan, berhenti di sana dan mengubah arah ke kanan, lalu maju setelah lampu di depan menjadi hijau."
+   },
+   "explanation": {
+    "ja": "これが二段階右折のやり方です。向きを変えたら、前の信号が青になるまで待ちます。",
+    "id": "Inilah cara belok kanan dua tahap. Setelah mengubah arah, tunggu sampai lampu di depan menjadi hijau."
+   },
+   "basis": "道路交通法 第34条第5項、交通の教則（第8章第3節3「右折するときの運転」(2)ア）"
+  },
+  {
+   "id": "t2-q36",
+   "test": 2,
+   "no": 36,
+   "type": "tf",
+   "category": "原付・右折",
+   "answer": false,
+   "unit": 9,
+   "text": {
+    "ja": "二段階右折をしない交差点で右折するときは、原付は道路の左端に寄り、交差点の側端に沿って右折する。",
+    "en": "When turning right at an intersection where a two-stage right turn is not made, a moped moves to the left edge of the road and turns right along the edge of the intersection.",
+    "id": "Saat belok kanan di persimpangan yang tidak memakai belok kanan dua tahap, gentsuki merapat ke tepi kiri jalan dan belok kanan mengikuti tepi persimpangan."
+   },
+   "explanation": {
+    "ja": "二段階右折をしない交差点では、あらかじめ道路の中央に寄り、交差点の中心のすぐ内側を徐行して右折します（小回り）。",
+    "id": "Di persimpangan yang tidak memakai belok kanan dua tahap, merapatlah lebih dulu ke tengah jalan, lalu belok kanan dengan berjalan pelan (徐行) tepat di sisi dalam titik tengah persimpangan (belok kanan langsung / 小回り)."
+   },
+   "basis": "道路交通法 第34条第2項"
+  },
+  {
+   "id": "t2-q37",
+   "test": 2,
+   "no": 37,
+   "type": "tf",
+   "category": "交差点",
+   "answer": false,
+   "unit": 9,
+   "text": {
+    "ja": "交通整理の行われていない、道幅が同じくらいの交差点では、右から来る車の進行を妨げてはならない。",
+    "en": "At an intersection without traffic control where the roads are about the same width, you must not obstruct vehicles coming from the right.",
+    "id": "Di persimpangan yang lalu lintasnya tidak diatur dan lebar jalannya kurang lebih sama, Anda tidak boleh menghalangi kendaraan yang datang dari kanan."
+   },
+   "explanation": {
+    "ja": "道幅が同じくらいの交差点では、左から来る車の進行を妨げてはいけません（左方優先）。路面電車は左右に関係なく優先です。",
+    "id": "Di persimpangan yang lebar jalannya kurang lebih sama, Anda tidak boleh menghalangi kendaraan yang datang dari kiri (prioritas sisi kiri). Trem selalu mendapat prioritas, baik dari kiri maupun dari kanan."
+   },
+   "basis": "道路交通法 第36条第1項第1号"
+  },
+  {
+   "id": "t2-q38",
+   "test": 2,
+   "no": 38,
+   "type": "tf",
+   "category": "交差点",
+   "answer": true,
+   "unit": 9,
+   "text": {
+    "ja": "前方が混雑していて、交差点の中で止まってしまうおそれがあるときは、青信号でも交差点に入ってはならない。",
+    "en": "When traffic ahead is congested and you might end up stopping inside the intersection, you must not enter the intersection, even on a green light.",
+    "id": "Jika lalu lintas di depan padat sehingga Anda mungkin akan berhenti di dalam persimpangan, Anda tidak boleh masuk ke persimpangan walaupun lampu hijau."
+   },
+   "explanation": {
+    "ja": "交差点の中で止まると、ほかの交通のじゃまになります。先が混んでいるときは、青信号でも入ってはいけません。",
+    "id": "Jika berhenti di dalam persimpangan, Anda akan menghalangi lalu lintas lain. Jika di depan padat, jangan masuk ke persimpangan walaupun lampu hijau."
+   },
+   "basis": "道路交通法 第50条第1項"
+  },
+  {
+   "id": "t2-q39",
+   "test": 2,
+   "no": 39,
+   "type": "tf",
+   "category": "追い越し",
+   "answer": true,
+   "unit": 10,
+   "text": {
+    "ja": "前の車が右折するため道路の中央に寄って通行しているときは、その左側を通って追い越す。",
+    "en": "When the vehicle ahead is moving toward the center of the road to turn right, you overtake it by passing on its left side.",
+    "id": "Jika kendaraan di depan merapat ke tengah jalan untuk belok kanan, Anda menyalipnya dengan lewat di sisi kirinya."
+   },
+   "explanation": {
+    "ja": "前の車が右折のため中央に寄っているときは、左側から追い越します。",
+    "id": "Jika kendaraan di depan merapat ke tengah untuk belok kanan, salip dari sisi kiri."
+   },
+   "basis": "道路交通法 第28条第2項"
+  },
+  {
+   "id": "t2-q40",
+   "test": 2,
+   "no": 40,
+   "type": "tf",
+   "category": "追い越し",
+   "answer": false,
+   "unit": 10,
+   "text": {
+    "ja": "勾配の急な上り坂は、追い越しが禁止されている場所である。",
+    "en": "A steep uphill slope is a place where overtaking is prohibited.",
+    "id": "Tanjakan yang curam adalah tempat yang dilarang untuk menyalip."
+   },
+   "explanation": {
+    "ja": "坂道で追い越しが禁止されているのは、「上り坂の頂上付近」と「勾配の急な下り坂」です。勾配の急な上り坂は、追い越し禁止の場所ではありません。",
+    "id": "Di jalan yang menanjak atau menurun, tempat yang dilarang untuk menyalip adalah 'dekat puncak tanjakan' dan 'turunan yang curam'. Tanjakan yang curam bukan tempat yang dilarang untuk menyalip."
+   },
+   "basis": "道路交通法 第30条第1号"
+  },
+  {
+   "id": "t2-q41",
+   "test": 2,
+   "no": 41,
+   "type": "tf",
+   "category": "通行方法",
+   "answer": true,
+   "unit": 10,
+   "text": {
+    "ja": "交差点やその付近で緊急自動車が近づいてきたときは、交差点を避け、道路の左側に寄って一時停止しなければならない。",
+    "en": "When an emergency vehicle approaches at or near an intersection, you must avoid the intersection, move to the left side of the road, and make a full stop.",
+    "id": "Jika kendaraan darurat mendekat di persimpangan atau sekitarnya, Anda harus menghindari persimpangan, merapat ke sisi kiri jalan, dan berhenti total."
+   },
+   "explanation": {
+    "ja": "交差点やその付近では、交差点を避けて左側に寄り、一時停止します。",
+    "id": "Di persimpangan atau sekitarnya, hindari persimpangan, merapatlah ke sisi kiri, lalu berhenti total."
+   },
+   "basis": "道路交通法 第40条第1項"
+  },
+  {
+   "id": "t2-q42",
+   "test": 2,
+   "no": 42,
+   "type": "tf",
+   "category": "通行方法",
+   "answer": true,
+   "unit": 10,
+   "text": {
+    "ja": "停留所で止まっていた路線バスが発進の合図をしたときは、急に速度や方向を変えなければならない場合のほかは、その発進を妨げてはならない。",
+    "en": "When a route bus that was stopped at a bus stop signals that it is starting off, you must not obstruct it from starting, except when you would have to suddenly change your speed or direction.",
+    "id": "Jika bus umum (bus trayek) yang berhenti di halte memberi tanda akan berangkat, Anda tidak boleh menghalangi keberangkatannya, kecuali jika Anda harus tiba-tiba mengubah kecepatan atau arah."
+   },
+   "explanation": {
+    "ja": "発進しようとしている路線バスの進路を妨げてはいけません。後ろから来たときは、バスを先に行かせます。",
+    "id": "Jangan menghalangi jalan bus umum yang akan berangkat. Jika Anda datang dari belakang, biarkan bus berangkat lebih dulu."
+   },
+   "basis": "道路交通法 第31条の2"
+  },
+  {
+   "id": "t2-q43",
+   "test": 2,
+   "no": 43,
+   "type": "tf",
+   "category": "駐停車",
+   "answer": true,
+   "unit": 11,
+   "text": {
+    "ja": "この標識がある場所でも、5分以内の荷物の積みおろしのために止めることはできる。",
+    "en": "Even where this sign is posted, you may stop to load or unload cargo for 5 minutes or less.",
+    "id": "Walaupun di tempat yang ada rambu ini, Anda boleh berhenti untuk memuat atau menurunkan barang selama 5 menit atau kurang."
+   },
+   "explanation": {
+    "ja": "「駐車禁止」の標識です。駐車はできませんが、5分以内の荷物の積みおろしや人の乗り降りのための停車はできます。",
+    "id": "Ini adalah rambu 'Dilarang Parkir' (駐車禁止). Anda tidak boleh parkir, tetapi boleh berhenti untuk memuat atau menurunkan barang selama 5 menit atau kurang, atau untuk menaikkan dan menurunkan penumpang."
+   },
+   "basis": "道路交通法 第45条第1項、第2条第1項第18号",
+   "image": "img/o/sign_noparking.svg",
+   "image_png": "docs/gpt/images/original/sign_noparking.png"
+  },
+  {
+   "id": "t2-q44",
+   "test": 2,
+   "no": 44,
+   "type": "tf",
+   "category": "駐停車",
+   "answer": true,
+   "unit": 11,
+   "text": {
+    "ja": "坂の頂上付近や勾配の急な坂では、駐車も停車もしてはならない。",
+    "en": "You must not park or stop near the top of a slope or on a steep slope.",
+    "id": "Di dekat puncak tanjakan atau di jalan yang kemiringannya curam, Anda tidak boleh parkir maupun berhenti."
+   },
+   "explanation": {
+    "ja": "坂の頂上付近や勾配の急な坂は、駐停車禁止の場所です。",
+    "id": "Dekat puncak tanjakan dan jalan yang kemiringannya curam adalah tempat yang dilarang untuk parkir dan berhenti."
+   },
+   "basis": "道路交通法 第44条第1項第1号"
+  },
+  {
+   "id": "t2-q45",
+   "test": 2,
+   "no": 45,
+   "type": "tf",
+   "category": "駐停車",
+   "answer": false,
+   "unit": 11,
+   "text": {
+    "ja": "火災報知機のそばで駐車禁止になるのは、火災報知機から3メートル以内の場所である。",
+    "en": "Near a fire alarm, the no-parking area is the area within 3 meters of the fire alarm.",
+    "id": "Di dekat alarm kebakaran, area dilarang parkir adalah area dalam jarak 3 meter dari alarm kebakaran."
+   },
+   "explanation": {
+    "ja": "火災報知機のそばで駐車禁止になるのは、火災報知機から1メートル以内の場所です。3メートルではありません。",
+    "id": "Di dekat alarm kebakaran, area dilarang parkir adalah area dalam jarak 1 meter dari alarm kebakaran, bukan 3 meter."
+   },
+   "basis": "道路交通法 第45条第1項第5号"
+  },
+  {
+   "id": "t2-q46",
+   "test": 2,
+   "no": 46,
+   "type": "tf",
+   "category": "駐停車",
+   "answer": false,
+   "unit": 11,
+   "text": {
+    "ja": "荷物の積みおろしのために10分間止めておくことは、停車にあたる。",
+    "en": "Stopping for 10 minutes to load or unload cargo counts as 'stopping' (停車).",
+    "id": "Berhenti selama 10 menit untuk memuat atau menurunkan barang termasuk 'berhenti' (停車)."
+   },
+   "explanation": {
+    "ja": "荷物の積みおろしで5分を超えて止めるのは「駐車」です。5分以内なら停車になります。",
+    "id": "Berhenti lebih dari 5 menit untuk memuat atau menurunkan barang termasuk 'parkir' (駐車). Jika 5 menit atau kurang, termasuk 'berhenti' (停車)."
+   },
+   "basis": "道路交通法 第2条第1項第18号"
+  },
+  {
+   "id": "t2-q47",
+   "test": 2,
+   "no": 47,
+   "type": "hazard",
+   "category": "危険予測",
+   "unit": 12,
+   "image": "img/o/h3.svg",
+   "image_png": "docs/gpt/images/original/h3.png",
+   "scene": {
+    "ja": "時速30キロメートルで進んでいます。前方の左側の停留所にバスが止まっていて、反対側の歩道には人がいます。",
+    "en": "You are riding at 30 km/h. A bus is stopped at a bus stop ahead on the left, and there are people on the sidewalk on the other side.",
+    "id": "Anda berkendara dengan kecepatan 30 km/jam. Di depan sebelah kiri ada bus yang berhenti di halte, dan ada orang di trotoar seberang."
+   },
+   "subs": [
+    {
+     "no": 1,
+     "answer": true,
+     "text": {
+      "ja": "バスの前から、バスを降りた人が道路を横断してくるかもしれないので、速度を落として進む。",
+      "en": "People who got off the bus may cross the road from in front of the bus, so slow down as you go.",
+      "id": "Orang yang turun dari bus mungkin menyeberang jalan dari depan bus, jadi kurangi kecepatan."
+     },
+     "explanation": {
+      "ja": "バスを降りた人が、バスの前やうしろから急に横断することがあります。速度を落とし、すぐ止まれるようにします。",
+      "id": "Orang yang turun dari bus bisa tiba-tiba menyeberang dari depan atau belakang bus. Kurangi kecepatan agar bisa segera berhenti."
+     }
+    },
+    {
+     "no": 2,
+     "answer": true,
+     "text": {
+      "ja": "反対側の人が、バスに乗ろうとして走って横断してくるかもしれないので、注意して進む。",
+      "en": "A person on the other side may run across the road to catch the bus, so be careful as you go.",
+      "id": "Orang di seberang mungkin berlari menyeberang untuk naik bus, jadi berhati-hatilah."
+     },
+     "explanation": {
+      "ja": "バスに乗りおくれないように、反対側から走ってくる人がいます。そうした人は左右をよく見ないことがあります。",
+      "id": "Ada orang yang berlari dari seberang agar tidak ketinggalan bus. Orang seperti ini sering tidak melihat ke kiri dan kanan dengan baik."
+     }
+    },
+    {
+     "no": 3,
+     "answer": false,
+     "text": {
+      "ja": "バスはしばらく発進しないと思われるので、バスのすぐ右側を速度を上げて通りすぎる。",
+      "en": "The bus is unlikely to start moving for a while, so speed up and pass right beside it on its right.",
+      "id": "Bus sepertinya tidak akan berangkat dalam waktu dekat, jadi tambah kecepatan dan lewati tepat di sisi kanannya."
+     },
+     "explanation": {
+      "ja": "バスが方向指示器を出して発進することがあります。発進しようとしているバスの進路をじゃましてはいけません。速度を上げるのは危険です。",
+      "id": "Bus bisa menyalakan lampu sein lalu berangkat. Anda tidak boleh menghalangi bus yang akan berangkat. Menambah kecepatan itu berbahaya."
+     }
+    }
+   ],
+   "basis": "道路交通法 第31条の2、第71条第3号、交通の教則（第5章第2節6「路線バスなどの優先」）"
+  },
+  {
+   "id": "t2-q48",
+   "test": 2,
+   "no": 48,
+   "type": "hazard",
+   "category": "危険予測",
+   "unit": 12,
+   "image": "img/o/h4.svg",
+   "image_png": "docs/gpt/images/original/h4.png",
+   "scene": {
+    "ja": "雨の夜、時速30キロメートルで進んでいます。前方の左側に、かさをさした歩行者がいます。対向車がライトをつけて近づいてきます。",
+    "en": "It is a rainy night and you are riding at 30 km/h. Ahead on the left there is a pedestrian holding an umbrella. An oncoming car with its lights on is coming closer.",
+    "id": "Malam hari dan hujan, Anda berkendara dengan kecepatan 30 km/jam. Di depan sebelah kiri ada pejalan kaki yang memakai payung. Mobil dari arah depan dengan lampu menyala semakin dekat."
+   },
+   "subs": [
+    {
+     "no": 1,
+     "answer": true,
+     "text": {
+      "ja": "かさをさした歩行者は、まわりが見えにくく、こちらに気づいていないかもしれないので、速度を落として間隔をあけて通る。",
+      "en": "A pedestrian with an umbrella cannot see well around them and may not notice you, so slow down and leave space as you pass.",
+      "id": "Pejalan kaki yang memakai payung sulit melihat sekitarnya dan mungkin tidak menyadari Anda, jadi kurangi kecepatan dan beri jarak saat melewatinya."
+     },
+     "explanation": {
+      "ja": "雨の日の歩行者は、かさで前や横が見えにくくなっています。急に車道に出てくることも考えて、速度を落とし、間隔をあけます。",
+      "id": "Saat hujan, pejalan kaki sulit melihat ke depan dan samping karena payung. Pikirkan juga kemungkinan dia tiba-tiba masuk ke jalan, jadi kurangi kecepatan dan beri jarak."
+     }
+    },
+    {
+     "no": 2,
+     "answer": true,
+     "text": {
+      "ja": "対向車のライトで歩行者が見えなくなることがあるので、目を少し左前方に向け、速度を落とす。",
+      "en": "The oncoming car's lights may make the pedestrian hard to see, so look slightly ahead to the left and slow down.",
+      "id": "Lampu mobil dari arah depan bisa membuat pejalan kaki sulit terlihat, jadi arahkan pandangan sedikit ke kiri depan dan kurangi kecepatan."
+     },
+     "explanation": {
+      "ja": "対向車のライトをまともに見ると、目がくらみます。視線を少し左前方に移し、歩行者が見えなくなる時間があることを考えて速度を落とします。",
+      "id": "Jika menatap langsung lampu mobil dari depan, mata menjadi silau. Arahkan pandangan sedikit ke kiri depan, dan kurangi kecepatan karena ada saat pejalan kaki tidak terlihat."
+     }
+    },
+    {
+     "no": 3,
+     "answer": false,
+     "text": {
+      "ja": "路面がぬれていても、晴れの日と同じように、歩行者の近くで急ブレーキをかければすぐ止まれる。",
+      "en": "Even on a wet road, you can stop right away by braking hard near the pedestrian, just as on a sunny day.",
+      "id": "Walaupun jalan basah, Anda bisa segera berhenti dengan mengerem mendadak di dekat pejalan kaki, sama seperti saat cuaca cerah."
+     },
+     "explanation": {
+      "ja": "ぬれた路面では止まるまでの距離が長くなり、急ブレーキをかけるとすべって転ぶおそれがあります。早めに速度を落とします。",
+      "id": "Di jalan basah, jarak sampai berhenti menjadi lebih panjang, dan mengerem mendadak bisa membuat kendaraan tergelincir dan jatuh. Kurangi kecepatan lebih awal."
+     }
+    }
+   ],
+   "basis": "道路交通法 第52条、第71条第1号、交通の教則（第6章第3節1「夜間の走行」、第6章第4節1「雨の日の運転」）"
+  }
+ ],
+ "files": {
+  "questions_pptx": "files/o/t2_q.pptx",
+  "questions_pdf": "files/o/t2_q.pdf",
+  "explanations_pptx": "files/o/t2_k.pptx",
+  "explanations_pdf": "files/o/t2_k.pdf"
+ }
+}

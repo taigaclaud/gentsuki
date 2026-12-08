@@ -1,0 +1,131 @@
+{
+ "meta": {
+  "title": {
+   "ja": "原付 学科テスト 1〜5（オリジナル）",
+   "id": "Tes tertulis gentsuki 1-5 (orisinal)"
+  },
+  "schema_version": "2.0",
+  "exported": "2026-12-08",
+  "scoring": {
+   "tf_points": 1,
+   "hazard_points": 2,
+   "hazard_rule": "all 3 sub-answers correct, otherwise 0",
+   "max_points": 50,
+   "pass_points": 45,
+   "time_limit_minutes": 30,
+   "tf_per_test": 46,
+   "hazard_per_test": 2
+  },
+  "answer_encoding": "true = ○ (correct statement), false = × (wrong statement)",
+  "display_rules": {
+   "test_question_translation": "choose id (default), en or none; applies only to test question text, hazard scenes and sub-questions",
+   "indonesian_ui_and_learning": "Indonesian shown under UI labels, category names and all learn content when on (default on); English is never shown outside test questions",
+   "explanations": "test explanations always show ja and id"
+  },
+  "languages": {
+   "ja": "Japanese (original question text)",
+   "en": "English translation (unofficial)",
+   "id": "Indonesian translation (unofficial)"
+  },
+  "source_note": "All questions, sign drawings, hazard figures, translations and explanations are original, written by Claude from the Road Traffic Act, its Order and Regulations, and the Rules of the Road (交通の教則). Each item carries its legal basis in \"basis\". Not real exam questions; translations are not official.",
+  "set": "original",
+  "set_label": "オリジナルモード",
+  "site_data_file": "tests-original.json",
+  "site_storage_namespace": "gentsuki.o1",
+  "basis_note": "basis = the article(s) the answer rests on (道路交通法 / 施行令 / 施行規則 / 道路法 / 自賠法 / 標識令). Show it under the explanation as 根拠 / Dasar hukum.",
+  "split_note": "This set is split into meta.json (this file: meta + categories), learn.json and test1.json..test5.json. Paths are repo paths; prepend the base URL to fetch them.",
+  "base_url": "https://raw.githubusercontent.com/taigaclaud/gentsuki/main/"
+ },
+ "categories": [
+  {
+   "key": "原付・点検",
+   "ja": "原付・点検",
+   "id": "Gentsuki: pemeriksaan"
+  },
+  {
+   "key": "原付・装備",
+   "ja": "原付・装備",
+   "id": "Gentsuki: perlengkapan & muatan"
+  },
+  {
+   "key": "原付・基本",
+   "ja": "原付・基本",
+   "id": "Gentsuki: dasar"
+  },
+  {
+   "key": "原付・通行方法",
+   "ja": "原付・通行方法",
+   "id": "Gentsuki: cara berlalu lintas"
+  },
+  {
+   "key": "原付・右折",
+   "ja": "原付・右折",
+   "id": "Gentsuki: belok kanan"
+  },
+  {
+   "key": "原付・運転操作",
+   "ja": "原付・運転操作",
+   "id": "Gentsuki: cara mengendarai"
+  },
+  {
+   "key": "車の特性",
+   "ja": "車の特性",
+   "id": "Sifat kendaraan"
+  },
+  {
+   "key": "運転者の心得",
+   "ja": "運転者の心得",
+   "id": "Sikap pengemudi"
+  },
+  {
+   "key": "徐行・一時停止",
+   "ja": "徐行・一時停止",
+   "id": "Pelan & berhenti sementara"
+  },
+  {
+   "key": "通行方法",
+   "ja": "通行方法",
+   "id": "Cara berlalu lintas"
+  },
+  {
+   "key": "駐停車",
+   "ja": "駐停車",
+   "id": "Parkir & berhenti"
+  },
+  {
+   "key": "速度・停止距離",
+   "ja": "速度・停止距離",
+   "id": "Kecepatan & jarak henti"
+  },
+  {
+   "key": "危険予測",
+   "ja": "危険予測",
+   "id": "Prediksi bahaya"
+  },
+  {
+   "key": "交差点",
+   "ja": "交差点",
+   "id": "Persimpangan"
+  },
+  {
+   "key": "歩行者保護",
+   "ja": "歩行者保護",
+   "id": "Melindungi pejalan kaki"
+  },
+  {
+   "key": "信号・標識",
+   "ja": "信号・標識",
+   "id": "Lampu & rambu"
+  },
+  {
+   "key": "原付・速度",
+   "ja": "原付・速度",
+   "id": "Gentsuki: kecepatan"
+  },
+  {
+   "key": "追い越し",
+   "ja": "追い越し",
+   "id": "Menyalip"
+  }
+ ]
+}
